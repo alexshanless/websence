@@ -8,7 +8,7 @@ const TermsOfService = () => {
     <main className={styles.legalPage}>
       <Seo
         title="Terms of Service | Websence"
-        description="The terms for using the Websence website and for commissioning custom website design work from this Tacoma studio, including scope and payment."
+        description="The terms for using the Websence website and for working with this Tacoma studio on website design and ongoing website services, including scope and payment."
         path="/terms-of-service"
       />
       <div className={styles.container}>
@@ -30,8 +30,9 @@ const TermsOfService = () => {
           <h2>2. Services</h2>
           <p>
             {site.legalName} provides custom website design and related work for
-            small businesses. Project terms, price, and timeline are set in a
-            separate agreement before work starts.
+            small businesses. The scope, price, and terms of any project or
+            monthly agreement are set in a separate written agreement before
+            work starts.
           </p>
         </section>
 
@@ -39,8 +40,8 @@ const TermsOfService = () => {
           <h2>3. Ownership</h2>
           <p>
             Client work transfers after full payment, unless a separate
-            agreement says otherwise. I may show completed work in my portfolio
-            unless you and I agree in writing not to.
+            agreement says otherwise. We may show completed work in our portfolio
+            unless we agree in writing not to.
           </p>
         </section>
 

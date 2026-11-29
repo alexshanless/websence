@@ -1,6 +1,8 @@
 import { getStore } from '@netlify/blobs';
 
-// Quote form backend. Runs on Netlify, so there is no third party quota to
+// Consultation form backend. The file, the blob store, and the QUOTE_* env
+// vars keep their old names: renaming them would orphan stored submissions
+// and break the deployed configuration for no gain. Runs on Netlify, so there is no third party quota to
 // burn through and no monthly ceiling on leads.
 //
 // Order matters here: the submission is stored before the email is sent, so a
@@ -13,12 +15,9 @@ const FIELDS = [
   'businessName',
   'email',
   'phone',
-  'package',
-  'addOns',
-  'businessDescription',
-  'liveBy',
-  'estimatedStartingPoint',
-  'estimatedMonthly',
+  'need',
+  'currentWebsite',
+  'message',
 ];
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -59,7 +58,7 @@ export default async (req) => {
   const email = String(payload.email || '').trim();
 
   if (!name || !email) {
-    return bad('Add your name and email so I can reply.');
+    return bad('Add your name and email so we can reply.');
   }
   if (!EMAIL.test(email)) {
     return bad('That email does not look right. Check it and try again.');
@@ -113,7 +112,7 @@ export default async (req) => {
           from,
           to: [to],
           reply_to: email,
-          subject: `Quote request from ${name}`,
+          subject: `Consultation request from ${name}`,
           text: lines,
         }),
       });

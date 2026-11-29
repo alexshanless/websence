@@ -1,6 +1,11 @@
 // BuildCore is a private, pre-launch client product. It must not appear here,
 // on any services page, or as an example anywhere on the site.
 //
+// `relationship` is one line on what we still do for the client after launch,
+// e.g. "Hosting and monthly updates since 2024". Optional, and only ever set
+// once Alex has confirmed it: it is a claim about a live client. Projects
+// that carry one lead the /work page.
+//
 // `place` is where the client is. "Local" is reserved for the studio's own
 // market; everything else is named plainly, so no out-of-area client reads as
 // a Tacoma one.

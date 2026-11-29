@@ -1,91 +1,32 @@
 import { useState } from 'react';
-import { site } from '../config/site';
-import { formatPrice } from '../lib/formatPrice';
-import { calculateEstimate } from '../lib/estimate';
-import { submitQuoteRequest } from '../lib/submitContactForm';
-import styles from './QuoteForm.module.css';
-
-const { packageOptions, addOns, estimateLabel, estimateQualifier } =
-  site.pricing;
+import { contactPerson, site } from '../config/site';
+import { submitConsultationRequest } from '../lib/submitContactForm';
+import styles from './ConsultationForm.module.css';
 
 const initialFormData = {
   name: '',
   businessName: '',
   email: '',
   phone: '',
-  packageId: '',
-  addOnIds: [],
-  businessDescription: '',
-  liveBy: '',
+  needId: '',
+  currentWebsite: '',
+  message: '',
   // Honeypot. Must stay empty; anything here means a bot filled it.
   companyWebsite: '',
 };
 
-// The running estimate. Never a total, never a price — a floor, with the
-// qualifier attached to it so the two can never be rendered apart.
-function Estimate({ estimate }) {
-  const showsNothing = !estimate.oneTime && !estimate.monthly;
-
-  return (
-    <div className={styles.estimate} aria-live="polite">
-      <p className={styles.estimateLabel}>{estimateLabel}</p>
-      {showsNothing ? (
-        <p className={styles.estimateEmpty}>
-          Pick a package or an add-on and the estimate appears here.
-        </p>
-      ) : (
-        <>
-          {estimate.oneTime > 0 ? (
-            <p className={styles.estimateValue}>
-              {estimate.isFloor ? (
-                <span className={styles.estimatePrefix}>From</span>
-              ) : null}
-              {formatPrice(estimate.oneTime)}
-            </p>
-          ) : null}
-          {estimate.monthly > 0 ? (
-            <p className={styles.estimateMonthly}>
-              {estimate.oneTime > 0 ? 'plus ' : ''}
-              {formatPrice(estimate.monthly)} per month
-            </p>
-          ) : null}
-          {!estimate.hasBase && estimate.oneTime > 0 ? (
-            <p className={styles.estimateNote}>
-              Add-ons only. No package selected yet, so this carries no base
-              build figure.
-            </p>
-          ) : null}
-        </>
-      )}
-      <p className={styles.estimateQualifier}>{estimateQualifier}</p>
-    </div>
-  );
-}
-
-function QuoteForm() {
+// Starts a conversation rather than selling a package: no package picker, no
+// estimate. The current-site field feeds the assessment step of the process.
+function ConsultationForm() {
   const [formData, setFormData] = useState(initialFormData);
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
-
-  const estimate = calculateEstimate({
-    packageId: formData.packageId,
-    addOnIds: formData.addOnIds,
-  });
 
   const handleChange = (event) => {
     setFormData({
       ...formData,
       [event.target.name]: event.target.value,
     });
-  };
-
-  const toggleAddOn = (addOnId) => {
-    setFormData((current) => ({
-      ...current,
-      addOnIds: current.addOnIds.includes(addOnId)
-        ? current.addOnIds.filter((id) => id !== addOnId)
-        : [...current.addOnIds, addOnId],
-    }));
   };
 
   // No <form> element, per the standing convention, so submission and
@@ -100,7 +41,7 @@ function QuoteForm() {
 
     if (!formData.name.trim() || !formData.email.trim()) {
       setStatus('error');
-      setErrorMessage('Add your name and email so I can reply.');
+      setErrorMessage('Add your name and email so we can reply.');
       return;
     }
 
@@ -116,7 +57,7 @@ function QuoteForm() {
     setErrorMessage('');
 
     try {
-      await submitQuoteRequest(formData, estimate);
+      await submitConsultationRequest(formData);
       setFormData(initialFormData);
       setStatus('success');
     } catch (error) {
@@ -140,7 +81,7 @@ function QuoteForm() {
   };
 
   return (
-    <div className={styles.quote}>
+    <div className={styles.consult}>
       <div className={styles.fields} onKeyDown={handleKeyDown}>
         <div className={styles.row}>
           <label className={styles.field}>
@@ -195,15 +136,15 @@ function QuoteForm() {
         </div>
 
         <fieldset className={styles.group}>
-          <legend className={styles.label}>Which package fits best</legend>
+          <legend className={styles.label}>What do you need</legend>
           <div className={styles.choices}>
-            {packageOptions.map((option) => (
+            {site.needOptions.map((option) => (
               <label key={option.id} className={styles.choice}>
                 <input
                   type="radio"
-                  name="packageId"
+                  name="needId"
                   value={option.id}
-                  checked={formData.packageId === option.id}
+                  checked={formData.needId === option.id}
                   onChange={handleChange}
                 />
                 <span>{option.label}</span>
@@ -212,35 +153,18 @@ function QuoteForm() {
           </div>
         </fieldset>
 
-        <fieldset className={styles.group}>
-          <legend className={styles.label}>Add-ons</legend>
-          <div className={styles.addOnList}>
-            {addOns.map((addOn) => (
-              <label key={addOn.id} className={styles.addOn}>
-                <input
-                  type="checkbox"
-                  checked={formData.addOnIds.includes(addOn.id)}
-                  onChange={() => toggleAddOn(addOn.id)}
-                />
-                <span className={styles.addOnName}>{addOn.name}</span>
-                <span className={styles.addOnPrice}>
-                  {addOn.prefix ? `${addOn.prefix} ` : ''}
-                  {formatPrice(addOn.amount)}
-                  {addOn.suffix ? ` ${addOn.suffix}` : ''}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
         <label className={styles.field}>
-          <span className={styles.label}>What does your business do</span>
-          <textarea
-            name="businessDescription"
-            value={formData.businessDescription}
+          <span className={styles.label}>
+            Current website <span className={styles.optional}>optional</span>
+          </span>
+          <input
+            type="url"
+            name="currentWebsite"
+            value={formData.currentWebsite}
             onChange={handleChange}
-            className={`${styles.input} ${styles.textarea}`}
-            rows="4"
+            className={styles.input}
+            autoComplete="url"
+            placeholder="yourbusiness.com"
           />
         </label>
 
@@ -260,19 +184,26 @@ function QuoteForm() {
         </div>
 
         <label className={styles.field}>
-          <span className={styles.label}>When do you want to be live</span>
-          <input
-            type="text"
-            name="liveBy"
-            value={formData.liveBy}
+          <span className={styles.label}>Tell us about the business</span>
+          <textarea
+            name="message"
+            value={formData.message}
             onChange={handleChange}
-            className={styles.input}
+            className={`${styles.input} ${styles.textarea}`}
+            rows="5"
           />
         </label>
       </div>
 
       <div className={styles.side}>
-        <Estimate estimate={estimate} />
+        <div className={styles.note}>
+          <p className={styles.noteLabel}>What happens next</p>
+          <p className={styles.noteBody}>
+            {contactPerson.name.split(' ')[0]} reads every request and gets back
+            to you to set up a first conversation. Nothing is committed by
+            sending this.
+          </p>
+        </div>
 
         <button
           type="button"
@@ -280,12 +211,12 @@ function QuoteForm() {
           onClick={handleSubmit}
           disabled={status === 'submitting'}
         >
-          {status === 'submitting' ? 'Sending...' : 'Request a quote'}
+          {status === 'submitting' ? 'Sending...' : site.ctaLabel}
         </button>
 
         {status === 'success' && (
           <p className={styles.success} role="status">
-            Thanks. I will get back to you.
+            Thanks. We will be in touch.
           </p>
         )}
         {status === 'error' && (
@@ -298,4 +229,4 @@ function QuoteForm() {
   );
 }
 
-export default QuoteForm;
+export default ConsultationForm;

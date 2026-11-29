@@ -9,7 +9,7 @@ export const site = {
   // Must match the Google Business Profile listing exactly. The profile does
   // not carry "LLC", so neither does the NAP block or the schema name.
   legalName: 'Websence',
-  tagline: 'Custom websites for Tacoma businesses. Built to make the phone ring.',
+  tagline: 'Run your business. We will take care of your website.',
   url: 'https://websencestudio.com',
   email: 'hello@websencestudio.com',
   // The business line. A 564 number, supplied before launch.
@@ -17,7 +17,7 @@ export const site = {
   // NAP block on every page, the contact page, LocalBusiness schema, click to call.
   // Use this format and only this format: (564) 123-4567
   phone: '(564) 225-2639',
-  // The studio section, home page only. Render order is Alex, Anna, Stan.
+  // The team, on the home page and /about. Render order is Alex, Anna, Stan.
   //
   // Role words: follow up 3 approved "developer", "client support", "design"
   // and banned Head of / Lead / Senior / Director / Manager / Chief. So
@@ -29,7 +29,7 @@ export const site = {
       name: 'Alex B',
       role: 'founder',
       line:
-        'Runs the studio and works on every project from first call to launch.',
+        'Your point of contact, from the first call through every month after launch.',
       photo: '/assets/team/alex.jpg',
       photoWidth: 230,
       photoHeight: 288,
@@ -39,7 +39,7 @@ export const site = {
       name: 'Anna E',
       role: 'client support',
       line:
-        'First point of contact for client questions and content updates after launch.',
+        'Handles content updates and day-to-day requests after launch.',
       photo: '/assets/team/anna.jpg',
       photoWidth: 992,
       photoHeight: 1280,
@@ -66,240 +66,147 @@ export const site = {
   // LocalBusiness areaServed. Keeping one list means the copy and the schema
   // can never name different places.
   serviceArea: ['Tacoma', 'Puyallup', 'Lakewood', 'Gig Harbor', 'South Sound'],
-  serviceAreaLine:
-    'Serving Tacoma, Puyallup, Lakewood, Gig Harbor, and the South Sound',
-  // Published pricing. Real numbers, shown everywhere pricing appears.
-  // Three tiers plus maintenance. No fourth tier, no free option, no
-  // comparison matrix, no calculator. Starter is the visual default and
-  // Standard is never flagged "most popular" — there is no data behind that.
-  // Inclusions are exactly what Alex specified. Do not pad a thin tier.
-  pricing: {
-    // Never write the duration without "from kickoff".
-    timeline: 'Live in 2 to 4 weeks from kickoff.',
-    timelineQualifier:
-      'Timeline assumes photos, logo, and business details are delivered in the first week.',
-    revisions:
-      'Two rounds of revisions included. Additional rounds are quoted separately.',
-    tiers: [
-      {
-        id: 'starter',
-        name: 'Starter',
-        amount: 3500,
-        // "From" stays on Starter.
-        prefix: 'From',
-        isDefault: true,
-        includes: [
-          'Five pages, custom built',
-          'Mobile first',
-          'Contact and quote forms',
-          'Basic SEO setup',
-          'Launch support',
-        ],
-        showRevisions: true,
-      },
-      {
-        id: 'standard',
-        name: 'Standard',
-        amount: 6500,
-        // Flat number. No "from" on this one.
-        prefix: '',
-        isDefault: false,
-        includes: [
-          'Everything in Starter',
-          'Additional pages',
-          'Service area pages',
-          'Copywriting',
-          'Conversion tracking',
-        ],
-        showRevisions: true,
-      },
-      {
-        id: 'custom',
-        name: 'Custom',
-        amount: null,
-        priceText: 'Quoted',
-        isDefault: false,
-        // Prose rather than a bullet list: this tier is defined by the
-        // conversation, not by a feature count.
-        body:
-          'Bigger than a website. Web apps, internal tools, integrations. Tell me what you are trying to build.',
-        includes: [],
-        showRevisions: false,
-      },
-      // Secondary product. Renders last and lighter than the three above it,
-      // never first, never in the hero, title, or meta. Framed by fit, not by
-      // price: it is for a smaller need, not a smaller wallet. Never call it a
-      // deal, offer, promo, intro price, or entry level.
-      {
-        id: 'single-page',
-        name: 'Single Page',
-        amount: 1500,
-        // Flat price. Never "from".
-        prefix: '',
-        isDefault: false,
-        isSecondary: true,
-        positioning:
-          'One page, done properly. For businesses that need to be findable and reachable, without a full site yet.',
-        includes: [
-          'One page, custom built',
-          'Mobile first',
-          'Contact or quote form',
-          'Basic SEO setup',
-          'Google Business Profile linked correctly',
-          'One revision round',
-          'Live in one week from kickoff',
-        ],
-        // Stated plainly in the copy, not buried.
-        excludes: ['Additional pages', 'Copywriting', 'Branding'],
-        upgradeLine:
-          'Outgrown it later, and the work carries over into a full site.',
-        // Carries its own revision terms in `includes`, so the two-round line
-        // that applies to Starter and Standard must not render here.
-        showRevisions: false,
-      },
-    ],
-    // The one ongoing product. There are no Care Plan tiers, no annual prepay
-    // discount, no 24/7 or emergency support, no uptime percentages or SLAs —
-    // none of that is decided, so none of it is claimed.
-    carePlan: {
-      id: 'care-plan',
-      name: 'Care Plan',
-      amount: 150,
-      prefix: 'From',
-      suffix: 'per month',
-      includes: [
-        'Hosting, included in the price',
-        'SSL, backups, and platform updates',
-        'Up to 3 hours of content updates per month',
-        'Uptime monitoring',
+  // The business model, in place of published pricing. There are no tiers,
+  // no package names, and no figures anywhere on the site: every price comes
+  // in a proposal written for that business. Do not reintroduce a number in
+  // copy, meta, or schema without a decision from Alex.
+  //
+  // The six groups are Alex's own service list. Each item is a capability
+  // the studio delivers today; do not pad a group or add one that is not.
+  services: [
+    {
+      id: 'development',
+      name: 'Website development',
+      summary:
+        'A new site, a redesign of the one you have, or a single landing page.',
+      items: [
+        'New websites',
+        'Website redesigns',
+        'Landing pages',
+        'Website migrations',
       ],
-      contentUpdatesNote:
-        'Content updates means text changes, image swaps, hours, staff, contact details, new project photos, and adding items to existing lists.',
-      excludes: [
-        'New pages',
-        'Design changes',
-        'New features or integrations',
-        'Copywriting',
-        'SEO work beyond keeping existing pages intact',
-      ],
-      // These are terms, not footnotes. They render with the product.
-      terms: [
-        'Turnaround is 3 to 5 business days',
-        'Hours do not roll over month to month',
-        'Month to month, cancel any time',
-      ],
-      // Hosting sits on my account. Never say the client owns it, and never
-      // suggest they are locked in — the exit is stated plainly, not dressed
-      // up. The domain is always theirs.
-      hosting:
-        'Hosting is included in the price and runs on my account. Your domain stays in your name. If you cancel, I hand over the site files and help you move.',
-      // Clients do not edit the site. Never promise a CMS, dashboard, editor
-      // login, or self-serve editing anywhere on the site.
-      editing:
-        'You do not edit the site yourself. You send the change, it is done within 3 to 5 business days, and you never touch a CMS.',
-      homeLine:
-        'Care Plan from $150 per month. Hosting and content updates included.',
     },
-    // Secondary to the Care Plan, on /services only. Never on the home page,
-    // never in the quote form — it is a sales conversation, not an option.
-    // Positioned by fit, not as a way to dodge the monthly cost.
-    ownershipHandoff: {
-      name: 'Ownership Handoff',
-      // Free, with the old price struck through beside it. `amount: 0` is what
-      // the copy and the estimate read; `wasAmount` exists only to be crossed
-      // out, and dropping it removes the strikethrough without touching
-      // anything else.
-      amount: 0,
-      priceText: 'Free',
-      wasAmount: 500,
-      prefix: '',
-      positioning:
-        'Best if you have someone technical, or a developer you work with.',
-      includes: [
-        'All site files and the repository',
-        'Deploy and hosting setup instructions',
-        'Documentation of the site structure',
-        'A walkthrough call covering how to make changes yourself, including with an AI assistant like Claude or ChatGPT',
+    {
+      id: 'hosting',
+      name: 'Hosting and maintenance',
+      summary: 'The technical side, handled, so the site stays up and safe.',
+      items: [
+        'Hosting management',
+        'Security and backups',
+        'Technical maintenance',
+        'Troubleshooting',
       ],
-      // Never claim anyone can maintain a custom site with an AI tool, and
-      // never present AI as the mechanism — it is mentioned once, above.
-      note: 'Available at any time, not only at project close. Ongoing support is not included. Further help is quoted separately.',
     },
-    // Add-ons, not tiers. Shown on /services below the tiers and as options in
-    // the quote form. "From" stays on every one that has it — it is what makes
-    // the estimate a floor rather than a fixed sum. Do not add to this list.
-    // `recurring` keeps monthly money out of the one-time subtotal.
-    addOns: [
-      {
-        id: 'brand-basics',
-        name: 'Brand basics',
-        amount: 1500,
-        prefix: 'From',
-        description: 'Logo, color palette, type, simple usage guidance',
-      },
-      {
-        id: 'copywriting',
-        name: 'Copywriting',
-        amount: 600,
-        prefix: 'From',
-        description:
-          'Written page copy, based on a call and your existing material',
-      },
-      {
-        id: 'photography',
-        name: 'Photography',
-        amount: 800,
-        prefix: 'From',
-        description:
-          'Coordinated local shoot for your team, space, or finished work',
-      },
-      {
-        id: 'service-area-pages',
-        name: 'Extra service area pages',
-        amount: 350,
-        prefix: '',
-        suffix: 'each',
-        description: 'A page targeting one additional town or service',
-      },
-      {
-        id: 'conversion-tracking',
-        name: 'Conversion tracking setup',
-        amount: 450,
-        prefix: '',
-        description: 'Analytics, call tracking, and form reporting',
-      },
-      {
-        id: 'care-plan',
-        name: 'Care Plan',
-        amount: 150,
-        prefix: 'From',
-        suffix: 'per month',
-        // Monthly. Never folded into the one-time estimate.
-        recurring: true,
-        description:
-          'Hosting, SSL, backups, uptime monitoring, and up to 3 hours of content updates a month',
-      },
-    ],
-    // Package options in the quote form. "Not sure yet" carries no base figure.
-    packageOptions: [
-      { id: 'starter', label: 'Starter' },
-      { id: 'standard', label: 'Standard' },
-      { id: 'single-page', label: 'Single Page' },
-      { id: 'not-sure', label: 'Not sure yet' },
-    ],
-    // Required wherever the estimate is shown. Never label the number "Total",
-    // "Your price", or "Quote".
-    estimateLabel: 'Estimated starting point',
-    estimateQualifier:
-      'This is a starting estimate. Final pricing depends on scope, and we confirm it on a call before anything is committed.',
-  },
-  ctaLabel: 'Get a quote',
+    {
+      id: 'management',
+      name: 'Website management',
+      summary: 'Changes made for you, so the site keeps up with the business.',
+      items: [
+        'Content updates',
+        'New pages and features',
+        'Design improvements',
+        'Performance optimization',
+      ],
+    },
+    {
+      id: 'seo',
+      name: 'SEO and local visibility',
+      summary: 'Getting found by the people nearby who are looking for you.',
+      items: [
+        'Local SEO',
+        'Keyword monitoring',
+        'On-page optimization',
+        'Google Business Profile support',
+        'Search performance reporting',
+      ],
+    },
+    {
+      id: 'analytics',
+      name: 'Analytics and growth',
+      summary: 'Knowing what the site brings in, and what to change next.',
+      items: [
+        'Website analytics',
+        'Conversion tracking',
+        'User experience improvements',
+        'Ongoing recommendations',
+      ],
+    },
+    {
+      id: 'integrations',
+      name: 'Integrations and automation',
+      summary: 'Connecting the site to the tools the business already runs on.',
+      items: [
+        'Booking systems',
+        'CRM integrations',
+        'Contact forms',
+        'Third-party tools',
+        'Business process automation',
+      ],
+    },
+  ],
+  // The customer journey, in order. Rendered on /how-it-works and, in short,
+  // on /contact.
+  process: [
+    {
+      title: 'Initial consultation',
+      body: 'A conversation about the business, what the website needs to do, and what is getting in the way now.',
+    },
+    {
+      title: 'Business and website assessment',
+      body: 'We look at your current site, if there is one, and at how customers find you, so the proposal is built on what you actually need.',
+    },
+    {
+      title: 'Personalized proposal',
+      body: 'A written proposal: the work, what it costs, and what the monthly agreement covers. No package to pick from.',
+    },
+    {
+      title: 'Agreement and onboarding',
+      body: 'The scope and terms are agreed in writing before any work starts.',
+    },
+    {
+      title: 'Build or improve',
+      body: 'We build the new site, or improve the one you have.',
+    },
+    {
+      title: 'Ongoing management and support',
+      body: 'Hosting, updates, and fixes are handled for you. You send the request, and it gets done.',
+    },
+    {
+      title: 'Continuous evaluation and growth',
+      body: 'We keep an eye on how the site performs and recommend what to change as the business grows.',
+    },
+  ],
+  // How the monthly agreement works. Terms, not marketing: every line here
+  // must stay true for every client.
+  agreement: [
+    'Built around the services you actually use, not a fixed package.',
+    'Adjusted as the business grows or its needs change.',
+    'Anything outside the agreed scope is quoted before any work starts.',
+  ],
+  // The exit, stated plainly. A monthly commitment needs this more than a
+  // one-time project did. Hosting sits on our account; never say the client
+  // owns it, never suggest they are locked in. The domain is always theirs.
+  noLockIn:
+    'Your domain stays in your name. If you ever decide to leave, we hand over the site files and help you move.',
+  // Clients do not edit the site. Never promise a CMS, dashboard, editor
+  // login, or self-serve editing anywhere on the site.
+  editing:
+    'You do not need to log in to anything or learn a CMS. You tell us what to change, and we change it.',
+  ctaLabel: 'Request a consultation',
+  // What the consultation form asks first. Starts the conversation rather
+  // than selecting a product, so "Not sure yet" is a full answer.
+  needOptions: [
+    { id: 'new-site', label: 'A new website' },
+    { id: 'improve', label: 'Improve my current website' },
+    { id: 'ongoing', label: 'Ongoing help with my website' },
+    { id: 'not-sure', label: 'Not sure yet' },
+  ],
   // Total businesses built for, as stated by Alex. The work page lists only
   // the ones with something to show, so this is larger than that list.
   clientCount: '40+',
   contactFormEndpoint: contactFormEndpoint.trim(),
   gaMeasurementId: gaMeasurementId.trim(),
-  legalUpdated: 'August 25, 2026',
+  legalUpdated: 'November 29, 2026',
   // Google Business Profile URL. Footer link and LocalBusiness sameAs.
   // Google's own share link for the profile. It redirects to a Google search
   // carrying kgmid=/g/11q96w93gg, the stable Knowledge Graph id for the
@@ -320,19 +227,6 @@ export const site = {
   searchConsoleToken: '',
 };
 
-// The anchor number shown in the sub-hero. This is the lowest published
-// price site-wide (currently the Single Page tier), not the Starter tier
-// price, so it stays correct if either amount changes independently.
-export const startingPrice = Math.min(
-  ...site.pricing.tiers.filter((tier) => tier.amount !== null).map((tier) => tier.amount)
-);
-
-// The full site's entry price, as opposed to the site-wide lowest above. Used
-// where the copy names both figures in the same sentence.
-export const starterPrice = site.pricing.tiers.find(
-  (tier) => tier.id === 'starter'
-).amount;
-
 // The one phone format used across the site: (564) 123-4567
 export const phoneFormat = /^\(\d{3}\) \d{3}-\d{4}$/;
 
@@ -346,9 +240,21 @@ export function telHref(phone) {
   return digits.length === 10 ? `tel:+1${digits}` : `tel:+${digits}`;
 }
 
+// The one named point of contact. Reliability is a brand principle, and a
+// named person is what makes it concrete.
+export const contactPerson = site.team[0];
+
+// Named towns as a sentence: "Tacoma, Puyallup, Lakewood, Gig Harbor, and the
+// South Sound". Derived, so the footer line and the schema cannot disagree.
+export const serviceAreaSentence = `${site.serviceArea
+  .slice(0, -1)
+  .join(', ')}, and the ${site.serviceArea.at(-1)}`;
+
 export const navItems = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
-  { to: '/work', label: 'Work' },
+  { to: '/work', label: 'Our Work' },
+  { to: '/how-it-works', label: 'How It Works' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];

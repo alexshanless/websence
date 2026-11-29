@@ -8,16 +8,14 @@ export function trackEvent(eventName, params = {}) {
   window.gtag('event', eventName, params);
 }
 
-// Conversion event. The package and add-ons ride along so the configuration
-// people actually pick is visible in GA4.
-export function trackQuoteRequest(payload) {
+// Conversion event. Still generate_lead, so the GA4 key event and its history
+// carry over; what the visitor needs rides along in place of the old package.
+export function trackConsultationRequest(payload) {
   trackEvent('generate_lead', {
     event_category: 'contact',
-    event_label: 'quote_form',
-    selected_package: payload.package,
-    selected_add_ons: payload.addOns,
-    estimated_starting_point: payload.estimatedStartingPoint,
-    estimated_monthly: payload.estimatedMonthly,
+    event_label: 'consultation_form',
+    need: payload.need,
+    has_current_site: Boolean(payload.currentWebsite),
   });
 }
 

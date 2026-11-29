@@ -1,0 +1,110 @@
+/* ---------- the flow ---------- */
+
+.flow {
+  list-style: none;
+  margin: 3.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 760px;
+}
+
+.start,
+.node,
+.end {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.node {
+  border: 2px solid #1a202c;
+}
+
+.end {
+  background-color: #1a202c;
+  color: #fff;
+}
+
+/* The arrow between steps, drawn in CSS so it is not read out as content. */
+.start + li,
+.node + li {
+  margin-top: 3rem;
+}
+
+.start + li::before,
+.node + li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-3rem + 0.5rem);
+  height: calc(3rem - 1rem);
+  border-left: 2px solid #1a202c;
+}
+
+.start + li::after,
+.node + li::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 5px);
+  top: calc(-0.5rem - 6px);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #1a202c;
+  border-bottom: 2px solid #1a202c;
+  transform: rotate(45deg);
+}
+
+.nodeTitle {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.nodeBody {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #555;
+}
+
+.end .nodeBody {
+  color: #ccc;
+}
+
+.services {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.service {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+}
+
+/* Seven steps do not fill a three-column grid evenly, so the full process
+   reads as one column, which also suits a sequence. Doubled class: this
+   overrides the shared grid in Contact.module.css whatever the load order. */
+.steps.steps {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+
+@media (max-width: 600px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+}

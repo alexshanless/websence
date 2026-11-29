@@ -11,7 +11,7 @@ function NotFoundPage() {
     <>
       <Seo
         title="Page not found | Websence"
-        description="That page does not exist. Head back to the home page for website design in Tacoma, or see the work and pricing."
+        description="That page does not exist. Head back to the home page for website design in Tacoma, or see the work and how it works."
         path="/404"
         noindex
       />
@@ -20,7 +20,7 @@ function NotFoundPage() {
           <span className={page.kicker}>404</span>
           <h1 className={page.headline}>This page does not exist</h1>
           <p className={page.lede}>
-            Which is embarrassing, given what I do for a living.
+            Which is embarrassing, given what we do for a living.
           </p>
           <div className={page.ctaRow}>
             <CtaButton to="/" variant="dark">

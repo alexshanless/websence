@@ -1,23 +1,21 @@
-import { site } from '../config/site';
+import { contactPerson, site } from '../config/site';
+import ConsultationForm from '../components/ConsultationForm';
 import PhoneLink from '../components/PhoneLink';
-import QuoteForm from '../components/QuoteForm';
 import Seo from '../components/Seo';
 import Steps from '../components/Steps';
 import page from '../components/Page.module.css';
 import styles from '../components/Contact.module.css';
 
-const steps = [
-  'You send a few lines about the business.',
-  'We talk about the work you want the site to bring in.',
-  'You get a price and a timeline before anything gets built.',
-];
+// The first three steps of the process: everything that happens before
+// anything is agreed. The full seven are on /how-it-works.
+const steps = site.process.slice(0, 3);
 
 function ContactPage() {
   return (
     <>
       <Seo
         title="Contact Websence | Custom Website Design Tacoma"
-        description="Ask about custom website design in Tacoma. Pick a package, see an estimate as you go, and get a price and timeline before anything gets built."
+        description="Start with a conversation. Tell us about your Tacoma business and your website, and we will put together a proposal built around what you actually need."
         path="/contact"
       />
       <main className={styles.contactPage}>
@@ -28,9 +26,10 @@ function ContactPage() {
               <h1 className={page.headline}>Contact Websence in Tacoma</h1>
               <div className={styles.introSide}>
                 <p className={styles.lede}>
-                  Tell me about the business and the jobs you want more of. You
-                  get a straight answer on scope, price, and timeline. No pitch
-                  deck.
+                  Tell us about the business and what you need from your
+                  website, whether that is a new site, fixing the one you have,
+                  or someone to look after it. You will talk to{' '}
+                  {contactPerson.name.split(' ')[0]}, not a sales team.
                 </p>
               </div>
             </div>
@@ -67,13 +66,13 @@ function ContactPage() {
         >
           <div className={styles.quoteInner}>
             <h2 id="quote-heading" className={styles.quoteHeading}>
-              Request a quote
+              {site.ctaLabel}
             </h2>
             <p className={styles.quoteLede}>
-              Pick a package and any add-ons and the estimate updates as you go.
-              Nothing is committed by sending this.
+              A few details are enough to start. There is no package to pick:
+              every proposal is built around the business.
             </p>
-            <QuoteForm />
+            <ConsultationForm />
           </div>
         </section>
       </main>
