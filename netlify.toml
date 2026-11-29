@@ -45,6 +45,18 @@
   force = true
 
 [[redirects]]
+  from = "/how-it-works"
+  to = "/how-it-works/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/about/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/contact"
   to = "/contact/index.html"
   status = 200
