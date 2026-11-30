@@ -114,6 +114,16 @@
   max-width: 32rem;
 }
 
+/* One measured outcome, set only from the client's real figures. */
+.result {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #1a202c;
+  margin: 0.9rem 0 0;
+}
+
 /* What we still do for this client. Set apart from the outcome line: it is
    the ongoing relationship, not the original build. */
 .relationship {

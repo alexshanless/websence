@@ -6,6 +6,13 @@
 // once Alex has confirmed it: it is a claim about a live client. Projects
 // that carry one lead the /work page.
 //
+// `result` is one measured outcome, e.g. "27 new leads in the first month".
+// Optional, and only ever a real figure from the client's own analytics,
+// confirmed by Alex. Unset, nothing renders: no placeholder, no "coming soon".
+//
+// `sector` is the plain-language industry, used for the "who we work with"
+// row. Every sector listed there exists because a real client carries it.
+//
 // `place` is where the client is. "Local" is reserved for the studio's own
 // market; everything else is named plainly, so no out-of-area client reads as
 // a Tacoma one.
@@ -19,6 +26,7 @@ export const projects = [
     name: 'JNA Group',
     featuredTitle: 'JNA',
     industry: 'structural engineering consultancy',
+    sector: 'Professional services',
     place: 'Australia',
     outcome:
       'A site that shows their structural consulting work to homeowners and businesses.',
@@ -36,6 +44,7 @@ export const projects = [
     name: 'EMBR Solar',
     featuredTitle: 'EMBR',
     industry: 'residential solar',
+    sector: 'Solar and home services',
     place: 'California',
     outcome: 'A solar company site that puts the offer and next step up front.',
     image: '/assets/projects/embr.jpg',
@@ -49,6 +58,7 @@ export const projects = [
     name: 'C.S. Media',
     featuredTitle: 'CS MEDIA',
     industry: 'marketing and creative agency',
+    sector: 'Agencies',
     place: 'California',
     outcome:
       'A marketing studio site that explains the process in plain language.',
@@ -65,6 +75,7 @@ export const projects = [
     name: 'Marjorie',
     featuredTitle: 'MARJORIE',
     industry: 'restaurant',
+    sector: 'Restaurants',
     place: 'Seattle',
     outcome:
       'A restaurant site built around the brand and local search, with reservations one tap away.',
@@ -82,6 +93,7 @@ export const projects = [
     name: 'Lustre',
     featuredTitle: 'LUSTRE',
     industry: 'infrared sauna wellness studio',
+    sector: 'Wellness studios',
     place: 'Local',
     outcome: 'A studio site for infrared sauna and recovery services.',
     image: '/assets/projects/lustre.jpg',
@@ -98,6 +110,7 @@ export const projects = [
     name: 'Muscle Bees',
     featuredTitle: 'MUSCLE BEES',
     industry: 'sports nutrition ecommerce',
+    sector: 'Online stores',
     place: 'UK',
     outcome:
       'An online store for a sports nutrition retailer, built to move people to checkout.',
@@ -113,6 +126,7 @@ export const projects = [
     name: 'The Fowl Drake',
     featuredTitle: 'FOWL DRAKE',
     industry: 'waterfowl guide service and shop',
+    sector: 'Outdoor and guide services',
     place: 'Wisconsin',
     outcome: 'A guide service and gear shop running on one site.',
     image: '',
@@ -129,6 +143,7 @@ export const projects = [
     name: 'Beyond the Guidebook',
     featuredTitle: 'BEYOND THE GUIDEBOOK',
     industry: 'small group travel and bookings',
+    sector: 'Travel and tours',
     place: 'US',
     outcome: 'A travel company site for small group tours.',
     image: '',
@@ -142,6 +157,7 @@ export const projects = [
     name: 'Heven',
     featuredTitle: 'HEVEN',
     industry: 'SMB advisory and investment',
+    sector: 'Professional services',
     place: 'Australia',
     outcome:
       'An advisory and investment firm site aimed at small businesses ready to scale.',
@@ -156,6 +172,7 @@ export const projects = [
     name: 'NordStar Freight',
     featuredTitle: 'NORDSTAR',
     industry: 'freight and trucking',
+    sector: 'Freight and trucking',
     place: 'Minneapolis',
     outcome:
       'A freight carrier site built around lane quotes and driver recruitment.',
@@ -225,3 +242,13 @@ export const proofNames = marqueeClients.map((project) => project.name);
 export function getProjectMedia(project) {
   return project.slideImage || project.image || '';
 }
+
+// "Who we work with": each sector once, local clients first, so the row only
+// ever names industries the studio has actually built for.
+export const sectors = [...new Set(
+  [...proofProjects, ...projects].map((project) => project.sector).filter(Boolean)
+)];
+
+// Projects with a confirmed result. Empty until Alex supplies real figures,
+// and every section that reads it renders nothing while it is.
+export const resultProjects = projects.filter((project) => project.result);

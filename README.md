@@ -74,7 +74,8 @@ Without the second, nothing is tracked.
   opening hours.
 - Every FAQ answer is a self-contained paragraph that names the business and
   makes sense on its own. An answer engine quotes a passage, not a page.
-- A client's `relationship` line in `src/data/projects.js` is a claim about a
-  live client, so it is only ever set once Alex has confirmed it.
+- A client's `relationship` and `result` lines in `src/data/projects.js`, and
+  `site.guarantee`, are claims about live clients and terms. Each is set only
+  once Alex has confirmed it, and renders nothing while unset.
 - Placeholders are never shown to visitors. A missing photo renders a blank
   tile, a missing phone renders nothing at all.

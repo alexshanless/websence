@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { contactPerson, serviceAreaSentence, site } from '../config/site';
-import { proofNames } from '../data/projects';
+import { proofNames, resultProjects, sectors } from '../data/projects';
 import { localBusinessSchema } from '../lib/schema';
 import ClientMarquee from '../components/ClientMarquee';
 import Hero from '../components/Hero';
@@ -14,29 +14,16 @@ import styles from './Home.module.css';
 
 const firstName = contactPerson.name.split(' ')[0];
 
-// The partnership, in four lines: an affordable way in, a monthly agreement
-// built around the business, the work handled, one person throughout.
-const outcomes = [
-  {
-    id: '01',
-    title: 'An affordable start',
-    body: 'A new website, or the one you have made better, without a large bill up front.',
-  },
-  {
-    id: '02',
-    title: 'Built around what you use',
-    body: 'A monthly agreement that covers the services the business actually needs, and changes as it grows.',
-  },
-  {
-    id: '03',
-    title: 'Handled for you',
-    body: 'Hosting, updates, fixes, and search visibility, taken care of. You send the request, and it gets done.',
-  },
-  {
-    id: '04',
-    title: 'One person who knows your site',
-    body: `${firstName} is your contact from the first call onward. No handoffs to someone new.`,
-  },
+// The old way against ours. The left column is how local websites commonly
+// go; the right column is only ever a standing term the site states elsewhere,
+// so nothing here promises more than the agreement does.
+const comparison = [
+  ['A large bill up front', 'An affordable start'],
+  ['A package you have to fit into', 'A monthly agreement built around what you use'],
+  ['You maintain it, or nobody does', 'Hosting, updates, and fixes handled for you'],
+  ['Built once, then left to go stale', 'Kept current as the business changes'],
+  ['A different person every time you call', `${firstName}, from the first call onward`],
+  ['Tied to whoever built it', 'Your domain stays in your name, and you can leave'],
 ];
 
 // Every line here is a standing term from src/config/site.js, true for every
@@ -150,15 +137,32 @@ function HomePage() {
             </p>
           </div>
 
-          <ul className={styles.outcomeGrid}>
-            {outcomes.map((item) => (
-              <li key={item.id} className={styles.outcome}>
-                <span className={styles.outcomeNum}>{item.id}</span>
-                <h3 className={styles.outcomeTitle}>{item.title}</h3>
-                <p className={styles.outcomeBody}>{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          {/* A real table, so the comparison reads as paired facts to a
+              crawler as well as to a visitor. */}
+          <table className={styles.compare}>
+            <caption className={styles.visuallyHidden}>
+              The usual way of getting a website, compared with working with{' '}
+              {site.legalName}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" className={styles.compareHeadOld}>
+                  The usual way
+                </th>
+                <th scope="col" className={styles.compareHeadNew}>
+                  With {site.legalName}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([before, after]) => (
+                <tr key={before}>
+                  <td className={styles.compareOld}>{before}</td>
+                  <td className={styles.compareNew}>{after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
           <div className={styles.closer}>
             <div>
@@ -173,6 +177,40 @@ function HomePage() {
               </Link>
             </QuoteActions>
           </div>
+        </div>
+      </section>
+
+      {/* Who we work with, then results and the guarantee. The last two
+          render only once Alex has supplied real figures and terms. */}
+      <section className={styles.clients} aria-labelledby="clients-heading">
+        <div className={styles.clientsInner}>
+          <h2 id="clients-heading" className={styles.clientsHeading}>
+            Who we work with
+          </h2>
+          <ul className={styles.sectorList}>
+            {sectors.map((sector) => (
+              <li key={sector} className={styles.sector}>
+                {sector}
+              </li>
+            ))}
+          </ul>
+
+          {resultProjects.length ? (
+            <ul className={styles.results}>
+              {resultProjects.map((project) => (
+                <li key={project.id} className={styles.result}>
+                  <span className={styles.resultFigure}>{project.result}</span>
+                  <span className={styles.resultClient}>
+                    {project.name}, {project.industry}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {site.guarantee ? (
+            <p className={styles.guarantee}>{site.guarantee}</p>
+          ) : null}
         </div>
       </section>
 

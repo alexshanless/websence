@@ -56,6 +56,9 @@ function WorkPage() {
                     {project.outcome ? (
                       <p className={styles.outcome}>{project.outcome}</p>
                     ) : null}
+                    {project.result ? (
+                      <p className={styles.result}>{project.result}</p>
+                    ) : null}
                     {project.relationship ? (
                       <p className={styles.relationship}>
                         {project.relationship}

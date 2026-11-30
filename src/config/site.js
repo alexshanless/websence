@@ -188,6 +188,10 @@ export const site = {
   // owns it, never suggest they are locked in. The domain is always theirs.
   noLockIn:
     'Your domain stays in your name. If you ever decide to leave, we hand over the site files and help you move.',
+  // A results guarantee, in Alex's exact words. Empty until he has decided
+  // terms he will honour for every client, and nothing renders while it is.
+  // Never paraphrase, soften, or strengthen it anywhere it appears.
+  guarantee: '',
   // Clients do not edit the site. Never promise a CMS, dashboard, editor
   // login, or self-serve editing anywhere on the site.
   editing:
