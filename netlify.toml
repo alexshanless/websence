@@ -21,9 +21,13 @@
   force = true
 
 # Each route is now its own prerendered file. These rewrites name the file for
-# the clean URL the canonical tags and sitemap.xml use, so the mapping does not
-# depend on the host's directory-index behaviour. Status 200, not 301: the URL
-# stays as it is.
+# the clean URL the canonical tags and sitemap.xml use. Status 200, not 301:
+# the URL stays as it is.
+#
+# `force = true` is required. Without it Netlify skips a rule whenever a file
+# exists at the path, and /services/index.html counts, so the host's own
+# behaviour won and 301'd every clean URL to its trailing-slash form. Every
+# canonical tag and sitemap entry then pointed at a redirect.
 #
 # Whatever replaces these must never point a route at the root index.html
 # again. That file is now the prerendered home page, so the old rules would
@@ -32,26 +36,31 @@
   from = "/services"
   to = "/services/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/work"
   to = "/work/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/contact"
   to = "/contact/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/privacy-policy"
   to = "/privacy-policy/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/terms-of-service"
   to = "/terms-of-service/index.html"
   status = 200
+  force = true
 
 # Unknown paths are answered by dist/client/404.html, which Netlify serves
 # with a real 404 status automatically. It carries the prerendered NotFound
