@@ -2,8 +2,10 @@ import './App.css';
 import Layout from './components/Layout';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
+import AboutPage from './pages/About';
 import ContactPage from './pages/Contact';
 import HomePage from './pages/Home';
+import HowItWorksPage from './pages/HowItWorks';
 import NotFoundPage from './pages/NotFound';
 import ServicesPage from './pages/Services';
 import WorkPage from './pages/Work';
@@ -23,6 +25,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/work" element={<WorkPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />

@@ -5,6 +5,8 @@ import { faqItems } from '../data/faq';
 //
 // Deliberately NOT here, and not to be re-added without a decision from Alex:
 //   aggregateRating / review  — there are no reviews yet
+//   priceRange                — no figures anywhere on the site; every price
+//                               comes in a proposal
 //   openingHours              — not set
 //   Person                    — the team is named in copy only, never marked up
 //   Service / Offer / BreadcrumbList / WebPage / WebSite
@@ -32,8 +34,6 @@ export function localBusinessSchema() {
       addressRegion: site.address.region,
       addressCountry: site.address.country,
     },
-    // A floor, not a band. See priceRange() below.
-    priceRange: priceRange(),
   };
 
   if (site.phone) {
@@ -57,30 +57,6 @@ export function localBusinessSchema() {
   }
 
   return schema;
-}
-
-// "From $1,500": the lowest published price, and no top. Schema.org takes
-// free text here, so this is as valid as a band or the conventional "$$".
-//
-// It states no ceiling because there is not one. The Custom tier is quoted
-// after a call and carries no amount, so any figure derived from the tiers is
-// the top of the tiers that happen to have numbers — $6,500 — not the top of
-// the work. Publishing that as a range would put a cap in the one field an
-// answer engine quotes when asked what this studio charges.
-//
-// Do not turn this back into a range without a real ceiling to put in it.
-function priceRange() {
-  const lowest = Math.min(
-    ...site.pricing.tiers
-      .map((entry) => entry.amount)
-      .filter((amount) => amount !== null)
-  );
-
-  return `From ${new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(lowest)}`;
 }
 
 // FAQPage, for the questions rendered by src/components/Faq.jsx. Google no

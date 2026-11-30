@@ -1,56 +1,54 @@
 import { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { site, startingPrice, starterPrice } from '../config/site';
+import { contactPerson, serviceAreaSentence, site } from '../config/site';
 import { proofNames } from '../data/projects';
-import { formatPrice } from '../lib/formatPrice';
 import { localBusinessSchema } from '../lib/schema';
 import ClientMarquee from '../components/ClientMarquee';
-import PricingTiers from '../components/PricingTiers';
 import Hero from '../components/Hero';
-import ProjectImage from '../components/ProjectImage';
 import QuoteActions from '../components/QuoteActions';
 import Seo from '../components/Seo';
+import Team from '../components/Team';
 import Works from '../components/Works';
 import page from '../components/Page.module.css';
 import styles from './Home.module.css';
 
+const firstName = contactPerson.name.split(' ')[0];
+
+// The partnership, in four lines: an affordable way in, a monthly agreement
+// built around the business, the work handled, one person throughout.
 const outcomes = [
   {
     id: '01',
-    title: 'Calls, not clicks',
-    body: 'Click to call and a quote form on every page. The lead lands in your inbox and stays yours.',
+    title: 'An affordable start',
+    body: 'A new website, or the one you have made better, without a large bill up front.',
   },
   {
     id: '02',
-    title: 'Built for the phone',
-    body: 'Most local searches happen on a phone in a truck. The site loads fast and works with one thumb.',
+    title: 'Built around what you use',
+    body: 'A monthly agreement that covers the services the business actually needs, and changes as it grows.',
   },
   {
     id: '03',
-    title: 'Found nearby',
-    body: 'Set up to show for the work you actually do, in the cities you actually drive to.',
+    title: 'Handled for you',
+    body: 'Hosting, updates, fixes, and search visibility, taken care of. You send the request, and it gets done.',
   },
   {
     id: '04',
-    title: 'Proof on the page',
-    body: 'Your finished jobs, sitting right next to the button that starts the next one.',
+    title: 'One person who knows your site',
+    body: `${firstName} is your contact from the first call onward. No handoffs to someone new.`,
   },
 ];
 
-// Every line here is backed by something already on the site: the published
-// tiers, the timeline, and the Care Plan hosting terms.
+// Every line here is a standing term from src/config/site.js, true for every
+// client. No reviews, ratings, or client quotes until there are real ones.
 const trustPoints = [
   {
-    title: 'Published prices',
-    body: 'The numbers on this page are the real ones. The quote form uses the same ones, and you get a price before anything gets built.',
-  },
-  {
-    title: 'A date, not a guess',
-    body: `${site.pricing.timeline} ${site.pricing.timelineQualifier}`,
-  },
-  {
     title: 'Your name on it',
-    body: site.pricing.carePlan.hosting,
+    body: site.noLockIn,
+  },
+  {
+    title: 'Nothing to learn',
+    body: site.editing,
   },
 ];
 
@@ -87,7 +85,7 @@ function HomePage() {
     <>
       <Seo
         title="Web Design Tacoma for Small Businesses | Websence"
-        description="Custom web design in Tacoma for small businesses and trades. Sites built to bring in calls, quote requests, and booked jobs. From $1,500, live in weeks."
+        description="Run your business. We take care of your website. Website design, hosting, and ongoing management for Tacoma businesses, built around what you actually need."
         path="/"
         schema={localBusinessSchema()}
       />
@@ -104,39 +102,14 @@ function HomePage() {
                 </h1>
                 <div className={styles.introSide}>
                   <p className={styles.introBody}>
-                    Custom sites that bring in calls, quote requests, and booked
-                    jobs. Built in Tacoma by someone who answers the phone.
+                    New websites, and better versions of the ones you have,
+                    looked after month to month. Built in Tacoma by people who
+                    answer the phone.
                   </p>
                   <QuoteActions />
                 </div>
               </div>
 
-              {/* The price anchor. Above the fold, stated as a fact. */}
-              <dl className={styles.anchor}>
-                <div className={styles.anchorCell}>
-                  <dt className={styles.anchorLabel}>Price</dt>
-                  <dd className={styles.anchorValue}>
-                    From {formatPrice(startingPrice)}
-                  </dd>
-                </div>
-                <div className={styles.anchorCell}>
-                  <dt className={styles.anchorLabel}>Timeline</dt>
-                  <dd className={styles.anchorValue}>{site.pricing.timeline}</dd>
-                </div>
-              </dl>
-
-              {/* The same two facts as the anchor above, written out as a
-                  sentence. The anchor is a layout: a machine reading the page
-                  gets "Price" and "From $1,500" as two cells and has to infer
-                  the rest. This states it, so the page answers "how much does
-                  a website in Tacoma cost" in one quotable line. */}
-              <p className={styles.anchorSentence}>
-                A custom website from {site.legalName} in Tacoma costs{' '}
-                {formatPrice(startingPrice)} for a single page and from{' '}
-                {formatPrice(starterPrice)} for a five page site, and most sites
-                are live in two to four weeks from kickoff. The price is
-                published, not quoted after a discovery call.
-              </p>
             </div>
           </section>
           <section className={styles.proof} aria-label="Recent clients">
@@ -161,19 +134,19 @@ function HomePage() {
 
         </div>
 
-      {/* Pitch and pricing come before the team. The price is the deciding
-          fact for this buyer, so it is not held behind who is on the team. */}
+      {/* The pitch comes before the team: what the partnership is, then who
+          you would be working with. */}
       <section className={styles.pitch}>
         <div className={styles.pitchInner}>
           <div className={styles.pitchHead}>
             <p className={styles.kicker}>Tacoma, WA</p>
             <h2 className={styles.pitchHeadline}>
-              Turn local searches into booked jobs.
+              A website partner, not a one-off project.
             </h2>
             <p className={styles.pitchBody}>
-              Most local sites are a brochure. Someone lands, reads three
-              paragraphs, finds nothing to do, and goes back to the search
-              results. That is a job you paid to lose.
+              Most local websites are built once and left alone. Then the
+              hours change, the photos go stale, something breaks, and nobody
+              is quite sure who to call. That is the part we take on.
             </p>
           </div>
 
@@ -187,19 +160,11 @@ function HomePage() {
             ))}
           </ul>
 
-          <div className={styles.pricingBlock}>
-            <h3 className={styles.pricingTitle}>What it costs</h3>
-            <p className={styles.pricingSubhead}>
-              No &ldquo;contact us for pricing.&rdquo;
-            </p>
-            <PricingTiers variant="dark" />
-          </div>
-
           <div className={styles.closer}>
             <div>
               <p className={styles.priceNote}>
-                No templates. No page builders sold as the product. One project
-                at a time, so yours is the one I am working on.
+                No templates, and no packages to squeeze into. Every proposal
+                is built around what the business actually needs.
               </p>
             </div>
             <QuoteActions tone="onDark">
@@ -217,32 +182,11 @@ function HomePage() {
             The whole company is on this page
           </h2>
           <p className={styles.studioLead}>
-            You work with me directly, start to finish. No handoffs, no account
-            manager you have never met.
+            You deal with {firstName} directly, from the first conversation
+            through every month after launch. No handoffs, no account manager
+            you have never met.
           </p>
-          <ul className={styles.teamGrid}>
-            {site.team.map((member) => (
-              <li key={member.id} className={styles.teamCard}>
-                <div className={styles.teamPhotoWrap}>
-                  <ProjectImage
-                    src={member.photo}
-                    alt={
-                      member.photo
-                        ? `${member.name}, ${member.role}`
-                        : `Photo of ${member.name} coming soon`
-                    }
-                    className={styles.teamPhoto}
-                    width={member.photoWidth}
-                    height={member.photoHeight}
-                    silentFallback
-                  />
-                </div>
-                <h3 className={styles.teamName}>{member.name}</h3>
-                <p className={styles.teamRole}>{member.role}</p>
-                <p className={styles.teamLine}>{member.line}</p>
-              </li>
-            ))}
-          </ul>
+          <Team />
 
           {/* Trust, stated as facts that are true today. No reviews, ratings,
               or client quotes until there are real ones to show. */}
@@ -260,7 +204,7 @@ function HomePage() {
               <div className={styles.trustItem}>
                 <dt className={styles.trustTitle}>Based in Tacoma</dt>
                 <dd className={styles.trustBody}>
-                  {site.serviceAreaLine}.{' '}
+                  Serving {serviceAreaSentence}.{' '}
                   <a
                     href={site.googleBusinessProfile}
                     className={styles.trustLink}
@@ -274,12 +218,11 @@ function HomePage() {
             </dl>
           </section>
 
-          {/* The page used to end on the pricing closer. With the team last,
-              it still ends on a way to start. */}
+          {/* With the team last, the page still ends on a way to start. */}
           <div className={page.ctaBand}>
             <div>
               <h2 className={page.ctaBandTitle}>
-                Tell me about the business
+                Tell us about the business
               </h2>
               {/* Local first, then the reach. Both ends are on the work page. */}
               <p className={page.priceNote}>

@@ -31,13 +31,13 @@ also be added to `src/routes.js` or it ships without prerendered HTML.
 
 ## Where things live
 
-`src/config/site.js` is the single source for business details, pricing, the
-team, and the service area. The footer NAP block, the LocalBusiness schema,
-the quote form, and every price on the site read from it, so a number is
+`src/config/site.js` is the single source for business details, the
+services, the process, the agreement terms, the team, and the service area.
+The footer NAP block, the LocalBusiness schema, the consultation form, the
+FAQ, and every page that lists services or steps read from it, so a fact is
 changed in one place and follows everywhere.
 
 - `src/data/projects.js` — portfolio entries, and which appear where
-- `src/lib/estimate.js` — the only place the quote estimate is calculated
 - `src/lib/schema.js` — LocalBusiness (home page) and FAQPage (`/services`)
 - `src/data/faq.js` — the FAQ questions and answers, and the source of both
   the visible copy and the FAQPage markup
@@ -59,19 +59,22 @@ VITE_CONTACT_FORM_ENDPOINT=   # Formspree/Web3Forms/Getform URL
 VITE_GA4_MEASUREMENT_ID=      # G-XXXXXXXX
 ```
 
-Without the first, the quote form falls back to opening the visitor's mail
-client and nothing is stored. Without the second, nothing is tracked.
+Without the first, the consultation form posts to the Netlify function in this
+repo, `netlify/functions/quote.js`, which stores each request and emails it.
+Without the second, nothing is tracked.
 
 ## Conventions worth knowing
 
 - No `<form>` element. Submission and validation are explicit handlers, so
   Enter-to-submit and email checking are implemented rather than inherited.
-- The quote estimate is always a floor, labelled "Estimated starting point"
-  and never rendered without its qualifier.
-- Schema carries nothing unverifiable: no ratings, reviews, or opening hours.
-  `priceRange` is a floor, "From $1,500", derived from the lowest published
-  tier. It states no ceiling because the Custom tier is quoted and has none.
-- Every FAQ answer is a self-contained paragraph that names the subject and
-  states the number. An answer engine quotes a passage, not a page.
+- No figures anywhere: not in copy, meta, schema, or the FAQ. Every price
+  comes in a proposal written for that business. There are no tiers and no
+  package names. Do not reintroduce a number without a decision from Alex.
+- Schema carries nothing unverifiable: no ratings, reviews, price range, or
+  opening hours.
+- Every FAQ answer is a self-contained paragraph that names the business and
+  makes sense on its own. An answer engine quotes a passage, not a page.
+- A client's `relationship` line in `src/data/projects.js` is a claim about a
+  live client, so it is only ever set once Alex has confirmed it.
 - Placeholders are never shown to visitors. A missing photo renders a blank
   tile, a missing phone renders nothing at all.

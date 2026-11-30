@@ -1,4 +1,4 @@
-import { site } from '../config/site';
+import { serviceAreaSentence, site } from '../config/site';
 import PhoneLink from './PhoneLink';
 import styles from './Nap.module.css';
 
@@ -21,7 +21,7 @@ function Nap({ className }) {
       <a href={`mailto:${site.email}`} className={styles.link}>
         {site.email}
       </a>
-      <span className={styles.serviceArea}>{site.serviceAreaLine}</span>
+      <span className={styles.serviceArea}>Serving {serviceAreaSentence}</span>
     </address>
   );
 }

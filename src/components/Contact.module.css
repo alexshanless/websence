@@ -125,6 +125,15 @@
   margin-bottom: 1rem;
 }
 
+.stepTitle {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: #1a202c;
+  margin: 0 0 0.75rem;
+}
+
 .stepBody {
   font-family: 'Roboto', sans-serif;
   font-size: 0.98rem;

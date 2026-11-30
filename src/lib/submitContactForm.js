@@ -1,29 +1,23 @@
 import { site } from '../config/site';
-import { trackQuoteRequest } from './analytics';
+import { trackConsultationRequest } from './analytics';
 
-function buildPayload(formData, estimate) {
-  const addOnNames = estimate.selected.map((addOn) => addOn.name);
-  const packageLabel = estimate.tier ? estimate.tier.name : 'Not sure yet';
+function buildPayload(formData) {
+  const need = site.needOptions.find((option) => option.id === formData.needId);
 
   return {
     name: formData.name,
     businessName: formData.businessName,
     email: formData.email,
     phone: formData.phone,
-    package: packageLabel,
-    addOns: addOnNames.join(', '),
-    businessDescription: formData.businessDescription,
-    liveBy: formData.liveBy,
-    // Recorded so a request can be read back against what the visitor saw.
-    // It is a floor, not an agreed figure.
-    estimatedStartingPoint: estimate.oneTime,
-    estimatedMonthly: estimate.monthly,
-    _subject: `Websence quote request from ${formData.name}`,
+    need: need ? need.label : 'Not given',
+    currentWebsite: formData.currentWebsite,
+    message: formData.message,
+    _subject: `Websence consultation request from ${formData.name}`,
   };
 }
 
-export async function submitQuoteRequest(formData, estimate) {
-  const payload = buildPayload(formData, estimate);
+export async function submitConsultationRequest(formData) {
+  const payload = buildPayload(formData);
 
   try {
     const response = await fetch(site.contactFormEndpoint, {
@@ -41,7 +35,7 @@ export async function submitQuoteRequest(formData, estimate) {
       throw new Error(detail?.error || 'Unable to send your request right now.');
     }
 
-    trackQuoteRequest(payload);
+    trackConsultationRequest(payload);
   } catch (error) {
     // Surface the real reason rather than silently doing something else.
     throw error instanceof Error

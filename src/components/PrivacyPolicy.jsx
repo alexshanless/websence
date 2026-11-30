@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
     <main className={styles.legalPage}>
       <Seo
         title="Privacy Policy | Websence"
-        description="How Websence collects, uses, and stores the information you send through the contact and quote forms on this Tacoma website design studio site."
+        description="How Websence collects, uses, and stores the information you send through the contact and consultation forms on this Tacoma website studio site."
         path="/privacy-policy"
       />
       <div className={styles.container}>
@@ -22,26 +22,22 @@ const PrivacyPolicy = () => {
           <h2>1. Introduction</h2>
           <p>
             This site is run by {site.legalName} in {site.address.locality},{' '}
-            {site.address.region}. This policy explains what I collect when you
+            {site.address.region}. This policy explains what we collect when you
             visit or send a message.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2>2. Information I collect</h2>
-          <p>If you use the quote form, I collect:</p>
+          <h2>2. Information we collect</h2>
+          <p>If you use the consultation form, we collect:</p>
           <ul>
             <li>Name</li>
             <li>Business name</li>
             <li>Email</li>
             <li>Phone, if you include it</li>
-            <li>The package you select, and any add-ons you tick</li>
+            <li>What you tell us you need</li>
+            <li>Your current website address, if you include it</li>
             <li>What you write about the business</li>
-            <li>When you want to be live</li>
-            <li>
-              The estimate shown at the time you sent it, so the request can be
-              read back against what you saw
-            </li>
           </ul>
           <p>
             The site may also collect basic technical data such as browser type
@@ -50,15 +46,18 @@ const PrivacyPolicy = () => {
         </section>
 
         <section className={styles.section}>
-          <h2>3. How I use it</h2>
-          <p>I use that information to answer inquiries and improve the site.</p>
+          <h2>3. How we use it</h2>
+          <p>
+            We use that information to answer inquiries, to look at your
+            current website if you share it, and to improve this site.
+          </p>
         </section>
 
         <section className={styles.section}>
           <h2>4. Sharing</h2>
           <p>
-            Form submissions go to my email and to the form provider I use to
-            store messages if email fails. I do not sell this information.
+            Form submissions are stored with our hosting provider and sent to
+            our email. We do not sell this information.
           </p>
         </section>
 

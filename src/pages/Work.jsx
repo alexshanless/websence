@@ -9,27 +9,35 @@ import Seo from '../components/Seo';
 import page from '../components/Page.module.css';
 import styles from './Work.module.css';
 
+// Clients we still look after lead the page: the relationship is the
+// product now, so it is what the page shows first. A project gains a
+// `relationship` line only once Alex has confirmed it (see projects.js).
+const ordered = [...workFeatured].sort(
+  (a, b) => Boolean(b.relationship) - Boolean(a.relationship)
+);
+const hasOngoing = ordered.some((project) => project.relationship);
+
 function WorkPage() {
   return (
     <>
       <Seo
-        title="Web Design Work | Websence, Tacoma WA"
-        description="Recent websites built by a web designer in Tacoma WA, for a guide service, a sauna studio, a restaurant, an engineering firm, and an online store."
+        title="Our Work | Websites by Websence, Tacoma WA"
+        description="Websites built by Websence in Tacoma for local businesses, including a sauna studio, a restaurant, a guide service, a freight carrier, and a solar company."
         path="/work"
-
       />
       <main className={`${page.page} ${page.light}`}>
         <div className={page.container}>
-          <span className={page.kicker}>Work</span>
-          <h1 className={page.headline}>Web design work for small businesses</h1>
+          <span className={page.kicker}>Our Work</span>
+          <h1 className={page.headline}>Websites we have built</h1>
           <p className={page.lede}>
-            Real sites for real businesses. Every one is custom, built to bring
-            in calls and quote requests. Screenshot, one sentence, no thousand
-            word case study.
+            Real sites for real businesses, every one custom.
+            {hasOngoing
+              ? ' Where we still look after a site, it says what we do for it.'
+              : ''}
           </p>
 
           <div className={styles.grid}>
-            {workFeatured.map((project, index) => {
+            {ordered.map((project, index) => {
               const media = (
                 <>
                   <div className={styles.imageWrapper}>
@@ -47,6 +55,11 @@ function WorkPage() {
                     <h2 className={styles.name}>{project.name}</h2>
                     {project.outcome ? (
                       <p className={styles.outcome}>{project.outcome}</p>
+                    ) : null}
+                    {project.relationship ? (
+                      <p className={styles.relationship}>
+                        {project.relationship}
+                      </p>
                     ) : null}
                   </div>
                 </>
@@ -101,10 +114,10 @@ function WorkPage() {
           <div className={page.ctaBand}>
             <div>
               <h2 className={page.ctaBandTitle}>
-                Want one of these for your business?
+                Want a website someone looks after?
               </h2>
               <p className={page.priceNote}>
-                Tell me the trade and the jobs you want more of.
+                Tell us about the business and what the website needs to do.
               </p>
             </div>
             <QuoteActions />

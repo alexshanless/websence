@@ -6,6 +6,8 @@ export const staticRoutes = [
   '/',
   '/services',
   '/work',
+  '/how-it-works',
+  '/about',
   '/contact',
   '/privacy-policy',
   '/terms-of-service',

@@ -1,7 +1,7 @@
 {
   "name": "Websence",
   "short_name": "Websence",
-  "description": "Custom websites for Tacoma businesses. Built to make the phone ring.",
+  "description": "Run your business. We will take care of your website.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

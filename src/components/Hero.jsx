@@ -1,5 +1,4 @@
-import { site, startingPrice } from '../config/site';
-import { formatPrice } from '../lib/formatPrice';
+import { site } from '../config/site';
 import QuoteActions from './QuoteActions';
 import styles from './Hero.module.css';
 
@@ -20,8 +19,8 @@ function Hero({ isSticky }) {
           </span>
           <p className={styles.mainHeadline}>{site.name}.</p>
           <span className={`${styles.annotation} ${styles.annotationBelow}`}>
-            a web <br />
-            design studio
+            your website <br />
+            partner
           </span>
         </div>
       </div>
@@ -30,7 +29,7 @@ function Hero({ isSticky }) {
           short window pushes the hero taller instead of overlapping the two. */}
       <div className={styles.offer}>
         <p className={styles.offerLine}>
-          Websites for Tacoma businesses. From {formatPrice(startingPrice)}.
+          Run your business. We&rsquo;ll take care of your website.
         </p>
         <QuoteActions />
       </div>

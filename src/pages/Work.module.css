@@ -114,6 +114,19 @@
   max-width: 32rem;
 }
 
+/* What we still do for this client. Set apart from the outcome line: it is
+   the ongoing relationship, not the original build. */
+.relationship {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a202c;
+  margin: 0.9rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid #ddd;
+}
+
 .visit {
   display: inline-block;
   margin-top: 1.25rem;
