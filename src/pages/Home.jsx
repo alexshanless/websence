@@ -8,6 +8,7 @@ import Hero from '../components/Hero';
 import QuoteActions from '../components/QuoteActions';
 import Seo from '../components/Seo';
 import Team from '../components/Team';
+import Testimonial from '../components/Testimonial';
 import Works from '../components/Works';
 import page from '../components/Page.module.css';
 import styles from './Home.module.css';
@@ -92,7 +93,9 @@ function HomePage() {
                     looked after month to month. Built in Tacoma by people who
                     answer the phone.
                   </p>
-                  <QuoteActions />
+                  {/* The hero's button, just above, already carries the
+                      proof line. */}
+                  <QuoteActions proof={false} />
                 </div>
               </div>
 
@@ -173,11 +176,9 @@ function HomePage() {
                 is built around what the business actually needs.
               </p>
             </div>
-            <QuoteActions tone="onDark">
-              <Link to="/work" className={styles.secondaryLink}>
-                See work
-              </Link>
-            </QuoteActions>
+            {/* The proof line under the button links to the work, so the
+                row needs no separate "See work" link. */}
+            <QuoteActions tone="onDark" />
           </div>
         </div>
       </section>
@@ -264,8 +265,11 @@ function HomePage() {
                   See the work
                 </Link>
               </p>
+              <Testimonial index={1} />
             </div>
-            <QuoteActions />
+            {/* The line beside it already gives the count and the work, and
+                the team above names Alex, so no proof line here. */}
+            <QuoteActions proof={false} />
           </div>
         </div>
       </section>

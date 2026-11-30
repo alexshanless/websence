@@ -188,6 +188,11 @@ export const site = {
   // owns it, never suggest they are locked in. The domain is always theirs.
   noLockIn:
     'Your domain stays in your name. If you ever decide to leave, we hand over the site files and help you move.',
+  // Client testimonials, shown beside the consultation buttons. Each is the
+  // client's own words, verbatim, added only with their written permission.
+  // Trim for length if needed, never reword. Nothing renders while empty.
+  // Shape: { quote: '...', name: 'First Last', business: 'Business name' }
+  testimonials: [],
   // A results guarantee, in Alex's exact words. Empty until he has decided
   // terms he will honour for every client, and nothing renders while it is.
   // Never paraphrase, soften, or strengthen it anywhere it appears.

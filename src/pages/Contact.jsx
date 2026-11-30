@@ -3,6 +3,7 @@ import ConsultationForm from '../components/ConsultationForm';
 import PhoneLink from '../components/PhoneLink';
 import Seo from '../components/Seo';
 import Steps from '../components/Steps';
+import Testimonial from '../components/Testimonial';
 import page from '../components/Page.module.css';
 import styles from '../components/Contact.module.css';
 
@@ -31,6 +32,7 @@ function ContactPage() {
                   or someone to look after it. You will talk to{' '}
                   {contactPerson.name.split(' ')[0]}, not a sales team.
                 </p>
+                <Testimonial index={2} />
               </div>
             </div>
 
