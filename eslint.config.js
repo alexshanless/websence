@@ -30,4 +30,12 @@ export default [
       ],
     },
   },
+  // Netlify functions run on Node, not in the browser, so they get Node's
+  // globals (process, Buffer) instead of the browser set above.
+  {
+    files: ['netlify/functions/**/*.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ]
