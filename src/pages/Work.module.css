@@ -305,3 +305,36 @@
     padding: 1.25rem 1.25rem 1.4rem;
   }
 }
+
+/* ---------- industries ---------- */
+
+.sectors {
+  margin: 2.5rem 0 3.5rem;
+}
+
+.sectorsHeading {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  margin: 0 0 1rem;
+}
+
+.sectorList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sector {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.88rem;
+  color: #1a202c;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #ccc;
+}

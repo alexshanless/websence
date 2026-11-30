@@ -1,4 +1,5 @@
 import {
+  sectors,
   workFeatured,
   archiveProjects,
   getProjectMedia,
@@ -35,6 +36,22 @@ function WorkPage() {
               ? ' Where we still look after a site, it says what we do for it.'
               : ''}
           </p>
+
+          {/* Every sector here comes from a real client's `sector` field. On
+              this page rather than the home page: it is supporting detail for
+              someone already exploring the work. */}
+          <section className={styles.sectors} aria-labelledby="sectors-heading">
+            <h2 id="sectors-heading" className={styles.sectorsHeading}>
+              Industries we have built for
+            </h2>
+            <ul className={styles.sectorList}>
+              {sectors.map((sector) => (
+                <li key={sector} className={styles.sector}>
+                  {sector}
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <div className={styles.grid}>
             {ordered.map((project, index) => {

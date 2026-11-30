@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { contactPerson, serviceAreaSentence, site } from '../config/site';
-import { proofNames, resultProjects, sectors } from '../data/projects';
+import { proofNames, resultProjects } from '../data/projects';
 import { localBusinessSchema } from '../lib/schema';
 import ClientMarquee from '../components/ClientMarquee';
 import Hero from '../components/Hero';
@@ -130,9 +130,12 @@ function HomePage() {
               A website partner, not a one-off project.
             </h2>
             <p className={styles.pitchBody}>
-              Most local websites are built once and left alone. Then the
-              hours change, the photos go stale, something breaks, and nobody
-              is quite sure who to call. That is the part we take on.
+              Getting a website online is one thing. Keeping it updated,
+              running smoothly, and useful for your business is another.
+            </p>
+            <p className={styles.pitchBody}>
+              That&rsquo;s where we come in. We build your website, take care
+              of the technical side, and stay involved as your business grows.
             </p>
           </div>
 
@@ -179,39 +182,31 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Who we work with, then results and the guarantee. The last two
-          render only once Alex has supplied real figures and terms. */}
-      <section className={styles.clients} aria-labelledby="clients-heading">
-        <div className={styles.clientsInner}>
-          <h2 id="clients-heading" className={styles.clientsHeading}>
-            Who we work with
-          </h2>
-          <ul className={styles.sectorList}>
-            {sectors.map((sector) => (
-              <li key={sector} className={styles.sector}>
-                {sector}
-              </li>
-            ))}
-          </ul>
+      {/* Results and the guarantee. Both render only once Alex has supplied
+          real figures and terms, and the whole section with them, so an
+          empty band never reaches the page. */}
+      {resultProjects.length || site.guarantee ? (
+        <section className={styles.clients} aria-label="Results">
+          <div className={styles.clientsInner}>
+            {resultProjects.length ? (
+              <ul className={styles.results}>
+                {resultProjects.map((project) => (
+                  <li key={project.id} className={styles.result}>
+                    <span className={styles.resultFigure}>{project.result}</span>
+                    <span className={styles.resultClient}>
+                      {project.name}, {project.industry}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
-          {resultProjects.length ? (
-            <ul className={styles.results}>
-              {resultProjects.map((project) => (
-                <li key={project.id} className={styles.result}>
-                  <span className={styles.resultFigure}>{project.result}</span>
-                  <span className={styles.resultClient}>
-                    {project.name}, {project.industry}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          {site.guarantee ? (
-            <p className={styles.guarantee}>{site.guarantee}</p>
-          ) : null}
-        </div>
-      </section>
+            {site.guarantee ? (
+              <p className={styles.guarantee}>{site.guarantee}</p>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.studio} aria-labelledby="studio-heading">
         <div className={styles.studioInner}>
