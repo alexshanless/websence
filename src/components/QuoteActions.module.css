@@ -1,3 +1,9 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -36,4 +42,41 @@
 .linkOnDark:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+/* Quieter than the button and the call link: it supports the decision, it
+   is not another thing to click first. */
+.proof {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #555;
+}
+
+.proofOnDark {
+  color: #aaa;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%);
+}
+
+.proofLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.proofLink:hover {
+  opacity: 0.7;
 }

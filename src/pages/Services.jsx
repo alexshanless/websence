@@ -2,6 +2,7 @@ import { site } from '../config/site';
 import Faq from '../components/Faq';
 import QuoteActions from '../components/QuoteActions';
 import Seo from '../components/Seo';
+import Testimonial from '../components/Testimonial';
 import { faqSchema } from '../lib/schema';
 import page from '../components/Page.module.css';
 import styles from './Services.module.css';
@@ -82,6 +83,7 @@ function ServicesPage() {
                 <h2 className={page.ctaBandTitle}>
                   Tell us what the website needs to do
                 </h2>
+                <Testimonial index={0} />
               </div>
               <QuoteActions />
             </div>

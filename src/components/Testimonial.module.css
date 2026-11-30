@@ -1,0 +1,26 @@
+.testimonial {
+  margin: 1.5rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid currentColor;
+  max-width: 32rem;
+}
+
+.quote {
+  margin: 0;
+}
+
+.quote p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.who {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 0.75rem;
+}
