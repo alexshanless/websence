@@ -28,9 +28,17 @@ function Hero({ isSticky }) {
       {/* The offer, in the same screen as the name. In normal flow, so a
           short window pushes the hero taller instead of overlapping the two. */}
       <div className={styles.offer}>
-        <p className={styles.offerLine}>
-          Run your business. We&rsquo;ll take care of your website.
-        </p>
+        {/* The promise first, then the supporting line, deliberately
+            quieter: affordability backs the offer, it does not lead it. */}
+        <div className={styles.offerText}>
+          <p className={styles.offerLine}>
+            Run your business. We&rsquo;ll take care of your website.
+          </p>
+          <p className={styles.offerSupport}>
+            Affordable to start. Flexible monthly support tailored to your
+            business.
+          </p>
+        </div>
         <QuoteActions />
       </div>
     </section>

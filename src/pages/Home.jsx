@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { contactPerson, serviceAreaSentence, site } from '../config/site';
-import { proofNames } from '../data/projects';
+import { proofNames, resultProjects } from '../data/projects';
 import { localBusinessSchema } from '../lib/schema';
 import ClientMarquee from '../components/ClientMarquee';
 import Hero from '../components/Hero';
@@ -14,29 +14,15 @@ import styles from './Home.module.css';
 
 const firstName = contactPerson.name.split(' ')[0];
 
-// The partnership, in four lines: an affordable way in, a monthly agreement
-// built around the business, the work handled, one person throughout.
-const outcomes = [
-  {
-    id: '01',
-    title: 'An affordable start',
-    body: 'A new website, or the one you have made better, without a large bill up front.',
-  },
-  {
-    id: '02',
-    title: 'Built around what you use',
-    body: 'A monthly agreement that covers the services the business actually needs, and changes as it grows.',
-  },
-  {
-    id: '03',
-    title: 'Handled for you',
-    body: 'Hosting, updates, fixes, and search visibility, taken care of. You send the request, and it gets done.',
-  },
-  {
-    id: '04',
-    title: 'One person who knows your site',
-    body: `${firstName} is your contact from the first call onward. No handoffs to someone new.`,
-  },
+// Two ways of having a website: a one-off project, and the partnership.
+// The left column describes how a project-based engagement is structured,
+// not how anyone does it badly: no implied overcharging, neglect, or
+// lock-in. The right column is only ever a standing term from site.js.
+const comparison = [
+  ['One larger payment up front', 'An affordable start, then a monthly agreement'],
+  ['Scope agreed once, at the start', 'Services adjusted as the business grows'],
+  ['Upkeep handled separately after launch', 'Hosting, updates, and fixes handled for you'],
+  ['The engagement ends at launch', `${firstName} stays your contact after launch`],
 ];
 
 // Every line here is a standing term from src/config/site.js, true for every
@@ -144,21 +130,41 @@ function HomePage() {
               A website partner, not a one-off project.
             </h2>
             <p className={styles.pitchBody}>
-              Most local websites are built once and left alone. Then the
-              hours change, the photos go stale, something breaks, and nobody
-              is quite sure who to call. That is the part we take on.
+              Getting a website online is one thing. Keeping it updated,
+              running smoothly, and useful for your business is another.
+            </p>
+            <p className={styles.pitchBody}>
+              That&rsquo;s where we come in. We build your website, take care
+              of the technical side, and stay involved as your business grows.
             </p>
           </div>
 
-          <ul className={styles.outcomeGrid}>
-            {outcomes.map((item) => (
-              <li key={item.id} className={styles.outcome}>
-                <span className={styles.outcomeNum}>{item.id}</span>
-                <h3 className={styles.outcomeTitle}>{item.title}</h3>
-                <p className={styles.outcomeBody}>{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          {/* A real table, so the comparison reads as paired facts to a
+              crawler as well as to a visitor. */}
+          <table className={styles.compare}>
+            <caption className={styles.visuallyHidden}>
+              A one-off website project, compared with an ongoing partnership
+              with {site.legalName}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" className={styles.compareHeadOld}>
+                  A one-off project
+                </th>
+                <th scope="col" className={styles.compareHeadNew}>
+                  An ongoing partnership
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([before, after]) => (
+                <tr key={before}>
+                  <td className={styles.compareOld}>{before}</td>
+                  <td className={styles.compareNew}>{after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
           <div className={styles.closer}>
             <div>
@@ -175,6 +181,32 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Results and the guarantee. Both render only once Alex has supplied
+          real figures and terms, and the whole section with them, so an
+          empty band never reaches the page. */}
+      {resultProjects.length || site.guarantee ? (
+        <section className={styles.clients} aria-label="Results">
+          <div className={styles.clientsInner}>
+            {resultProjects.length ? (
+              <ul className={styles.results}>
+                {resultProjects.map((project) => (
+                  <li key={project.id} className={styles.result}>
+                    <span className={styles.resultFigure}>{project.result}</span>
+                    <span className={styles.resultClient}>
+                      {project.name}, {project.industry}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {site.guarantee ? (
+              <p className={styles.guarantee}>{site.guarantee}</p>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.studio} aria-labelledby="studio-heading">
         <div className={styles.studioInner}>

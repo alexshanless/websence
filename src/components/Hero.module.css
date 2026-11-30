@@ -51,6 +51,22 @@
     margin: 0;
   }
 
+  .offerText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  /* Secondary to the offer line: smaller and lighter, never a second
+     headline. */
+  .offerSupport {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+    margin: 0;
+  }
+
   .mainHeadline {
     font-family: 'Archivo Black', sans-serif;
     /* The word cannot break, so its size is bounded by the viewport. It
