@@ -14,16 +14,15 @@ import styles from './Home.module.css';
 
 const firstName = contactPerson.name.split(' ')[0];
 
-// The old way against ours. The left column is how local websites commonly
-// go; the right column is only ever a standing term the site states elsewhere,
-// so nothing here promises more than the agreement does.
+// Two ways of having a website: a one-off project, and the partnership.
+// The left column describes how a project-based engagement is structured,
+// not how anyone does it badly: no implied overcharging, neglect, or
+// lock-in. The right column is only ever a standing term from site.js.
 const comparison = [
-  ['A large bill up front', 'An affordable start'],
-  ['A package you have to fit into', 'A monthly agreement built around what you use'],
-  ['You maintain it, or nobody does', 'Hosting, updates, and fixes handled for you'],
-  ['Built once, then left to go stale', 'Kept current as the business changes'],
-  ['A different person every time you call', `${firstName}, from the first call onward`],
-  ['Tied to whoever built it', 'Your domain stays in your name, and you can leave'],
+  ['One larger payment up front', 'An affordable start, then a monthly agreement'],
+  ['Scope agreed once, at the start', 'Services adjusted as the business grows'],
+  ['Upkeep handled separately after launch', 'Hosting, updates, and fixes handled for you'],
+  ['The engagement ends at launch', `${firstName} stays your contact after launch`],
 ];
 
 // Every line here is a standing term from src/config/site.js, true for every
@@ -141,16 +140,16 @@ function HomePage() {
               crawler as well as to a visitor. */}
           <table className={styles.compare}>
             <caption className={styles.visuallyHidden}>
-              The usual way of getting a website, compared with working with{' '}
-              {site.legalName}
+              A one-off website project, compared with an ongoing partnership
+              with {site.legalName}
             </caption>
             <thead>
               <tr>
                 <th scope="col" className={styles.compareHeadOld}>
-                  The usual way
+                  A one-off project
                 </th>
                 <th scope="col" className={styles.compareHeadNew}>
-                  With {site.legalName}
+                  An ongoing partnership
                 </th>
               </tr>
             </thead>

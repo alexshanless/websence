@@ -259,8 +259,9 @@
   margin: 0;
 }
 
-/* The usual way against ours. Hairline rules on black, the same device as
-   the rest of the dark band; the right column carries the weight. */
+/* A one-off project beside the partnership. Hairline rules on black, the
+   same device as the rest of the dark band. The left column is plain, not
+   struck through: it is a different model, not a wrong one. */
 .compare {
   width: 100%;
   margin: 4.5rem 0 0;
@@ -299,9 +300,7 @@
   font-family: 'Roboto', sans-serif;
   font-size: 1rem;
   line-height: 1.55;
-  color: #777;
-  text-decoration: line-through;
-  text-decoration-color: #555;
+  color: #999;
 }
 
 .compareNew {
@@ -482,7 +481,8 @@
     padding: 64px 20px 0;
   }
 
-  /* Two narrow columns stack: each "usual way" line sits above its answer. */
+  /* Two narrow columns stack: each project line sits above its partnership
+     counterpart. */
   .compare thead {
     display: none;
   }
