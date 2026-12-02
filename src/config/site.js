@@ -1,4 +1,4 @@
-import { canonicalOrigin, needOptions } from './consultation.js';
+import { canonicalOrigin, consultationPath, needOptions } from './consultation.js';
 
 export const site = {
   name: 'WEBSENCE',
@@ -204,7 +204,7 @@ export const site = {
   // Total businesses built for, as stated by Alex. The work page lists only
   // the ones with something to show, so this is larger than that list.
   clientCount: '40+',
-  contactFormEndpoint: '/.netlify/functions/quote',
+  contactFormEndpoint: consultationPath,
   privacyUpdated: 'December 1, 2026',
   legalUpdated: 'November 29, 2026',
   // Google Business Profile URL. Footer link and LocalBusiness sameAs.

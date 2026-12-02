@@ -80,9 +80,10 @@ for (const file of await readdir(new URL('build-assets/', output))) {
   const script = await read('build-assets/' + file);
   for (const name of ['RESEND_API_KEY', 'QUOTE_TO_EMAIL', 'QUOTE_FROM_EMAIL']) {
     assert(!script.includes(name), 'Function configuration leaked into the browser bundle');
-    if (process.env[name]?.length >= 12) {
-      assert(!script.includes(process.env[name]), 'A function environment value entered the browser bundle');
-    }
+  }
+  // Recipient and sender values can legitimately be the public contact address.
+  if (process.env.RESEND_API_KEY?.length >= 12) {
+    assert(!script.includes(process.env.RESEND_API_KEY), 'A function credential entered the browser bundle');
   }
 }
 

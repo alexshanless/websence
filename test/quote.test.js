@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canonicalOrigin } from '../src/config/consultation.js';
+import { canonicalOrigin, consultationPath } from '../src/config/consultation.js';
 import { config, createQuoteHandler } from '../netlify/functions/quote.js';
 
 const env = { RESEND_API_KEY: 'mock_key', QUOTE_TO_EMAIL: 'owner@example.test', QUOTE_FROM_EMAIL: 'from@example.test' };
@@ -150,5 +150,6 @@ test('unpublished and preview deployment requests cannot write or send', async (
   }
   assert.equal(messages.length, 0);
   assert.equal(data.size, 0);
+  assert.equal(config.path, consultationPath);
   assert.deepEqual(config.rateLimit, { windowLimit: 8, windowSize: 60, aggregateBy: ['ip', 'domain'] });
 });

@@ -27,6 +27,13 @@
   status = 301
   force = true
 
+# Preserve method and body for a cached frontend during the endpoint transition.
+[[redirects]]
+  from = "/.netlify/functions/quote"
+  to = "/api/consultation"
+  status = 307
+  force = true
+
 # Each route is now its own prerendered file. These rewrites name the file for
 # the clean URL the canonical tags and sitemap.xml use. Status 200, not 301:
 # the URL stays as it is.

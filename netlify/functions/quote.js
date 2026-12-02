@@ -3,7 +3,7 @@ import { getStore } from '@netlify/blobs';
 import { canonicalOrigin, fieldLimits, isConsultationEmail, needOptions } from '../../src/config/consultation.js';
 
 export const config = {
-  path: '/.netlify/functions/quote',
+  path: '/api/consultation',
   rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };
 

@@ -1,4 +1,5 @@
 export const canonicalOrigin = 'https://websencestudio.com';
+export const consultationPath = '/api/consultation';
 
 export const needOptions = [
   { id: 'new-site', label: 'A new website' },
