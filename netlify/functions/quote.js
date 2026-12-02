@@ -2,8 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { canonicalOrigin, fieldLimits, isConsultationEmail, needOptions } from '../../src/config/consultation.js';
 
+const LEGACY_PATH = '/.netlify/functions/quote';
+
 export const config = {
-  path: '/api/consultation',
+  path: ['/api/consultation', '/.netlify/functions/quote'],
   rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };
 
@@ -116,10 +118,19 @@ export function createQuoteHandler({
   log = console,
 } = {}) {
   return async (request, context) => {
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === LEGACY_PATH) {
+      // Netlify's reserved prefix bypasses file-based redirects. Route cached
+      // clients to the rate-limited path while preserving method and body.
+      return new Response(null, {
+        status: 307,
+        headers: { ...RESPONSE_HEADERS, Location: config.path[0] },
+      });
+    }
     if (request.method !== 'POST') return fail('Method not allowed.', 405, { Allow: 'POST' });
 
     if (context?.deploy?.context !== 'production' || context.deploy.published === false ||
-      new URL(request.url).origin !== canonicalOrigin) return fail(UNAVAILABLE, 503);
+      requestUrl.origin !== canonicalOrigin) return fail(UNAVAILABLE, 503);
     const origin = request.headers.get('origin');
     if ((origin && origin !== canonicalOrigin) || request.headers.get('sec-fetch-site') === 'cross-site') {
       return fail('Request not allowed.', 403);

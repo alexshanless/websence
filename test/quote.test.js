@@ -10,7 +10,7 @@ const contact = {
   need: 'A new website', message: 'First line\nSecond line', companyWebsite: '',
   requestId: 'a337e720-6051-4373-8bbe-d61560d07d14',
 };
-const request = (payload = contact, overrides = {}) => new Request(canonicalOrigin + config.path, {
+const request = (payload = contact, overrides = {}) => new Request(canonicalOrigin + consultationPath, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify(payload),
@@ -136,7 +136,7 @@ test('malformed, oversized, invalid or spam submissions have no side effects', a
     [request(contact, { headers: { 'content-type': 'application/json', 'content-length': '16385' } }), 413],
     [request(contact, { headers: { 'content-type': 'text/plain' } }), 415],
     [request(contact, { headers: { 'content-type': 'application/json', origin: 'https://elsewhere.example' } }), 403],
-    [new Request(canonicalOrigin + config.path), 405],
+    [new Request(canonicalOrigin + consultationPath), 405],
   ];
   for (const [input, expected] of cases) assert.equal((await handler(input, production)).status, expected);
   assert.equal(messages.length, 0);
@@ -150,6 +150,19 @@ test('unpublished and preview deployment requests cannot write or send', async (
   }
   assert.equal(messages.length, 0);
   assert.equal(data.size, 0);
-  assert.equal(config.path, consultationPath);
+  assert.equal(config.path[0], consultationPath);
   assert.deepEqual(config.rateLimit, { windowLimit: 8, windowSize: 60, aggregateBy: ['ip', 'domain'] });
+});
+
+
+test('legacy endpoint redirects cached clients without processing their payload', async () => {
+  const { handler, data, messages } = fixture();
+  const response = await handler(new Request(canonicalOrigin + config.path[1], {
+    method: 'POST',
+    body: JSON.stringify(contact),
+  }), production);
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get('location'), consultationPath);
+  assert.equal(data.size, 0);
+  assert.equal(messages.length, 0);
 });
