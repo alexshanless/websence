@@ -166,3 +166,22 @@ test('legacy endpoint redirects cached clients without processing their payload'
   assert.equal(data.size, 0);
   assert.equal(messages.length, 0);
 });
+
+
+test('function burst protection uses the platform IP and resets after one minute', async () => {
+  let time = 0;
+  const handler = createQuoteHandler({ now: () => time });
+  const preview = { deploy: { context: 'deploy-preview' }, ip: '192.0.2.1' };
+  for (let i = 0; i < 8; i++) {
+    assert.equal((await handler(request({}), preview)).status, 503);
+  }
+  const forged = request({}, {
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '192.0.2.2' },
+  });
+  const blocked = await handler(forged, preview);
+  assert.equal(blocked.status, 429);
+  assert.equal(blocked.headers.get('retry-after'), '60');
+  assert.equal((await handler(request({}), { ...preview, ip: '192.0.2.2' })).status, 503);
+  time = 60000;
+  assert.equal((await handler(request({}), preview)).status, 503);
+});

@@ -55,7 +55,7 @@ changed in one place and follows everywhere.
 
 ## Consultation and analytics
 
-The form submits to the same-origin Netlify function at `/api/consultation`. It accepts JSON from the published production site. Only an inquiry accepted by Netlify Blobs or Resend gets a receipt. Forwarding means Resend accepted the message, so the inbox and delivery status still need monitoring.
+The form submits to the same-origin Netlify function at `/api/consultation`. It accepts JSON from the published production site. Only an inquiry accepted by Netlify Blobs or Resend gets a receipt. Forwarding means Resend accepted the message, so the inbox and delivery status still need monitoring. Netlify supplies the IP for rate limiting. A bounded in-memory counter supplements its edge rule and clears every minute. Websence does not store client IPs with inquiries.
 
 Configure `RESEND_API_KEY`, `QUOTE_TO_EMAIL`, and `QUOTE_FROM_EMAIL` in Netlify with **Functions** scope and **Production** context. Use a sending-scoped key and a verified sender domain in Resend. Keep these names out of all `VITE_*` variables. Blobs uses Netlify's production site identity. Restrict access to the website's Netlify project, Resend account, and receiving mailbox to staff who administer or answer inquiries. Require MFA and review access when staff change. [Netlify environment scopes](https://docs.netlify.com/build/environment-variables/overview/) · [Resend sending domains](https://resend.com/docs/dashboard/domains/introduction)
 

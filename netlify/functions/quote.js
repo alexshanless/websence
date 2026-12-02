@@ -9,6 +9,7 @@ export const config = {
   rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };
 
+const RATELIMIT_MAX_CLIENTS = 4096;
 const MAX_BODY_BYTES = 16 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const NEEDS = new Set(['', 'Not given', ...needOptions.map(({ label }) => label)]);
@@ -107,6 +108,27 @@ async function forward(fetchEmail, env, id, fields, log) {
   return false;
 }
 
+// Netlify's edge rule is shared across instances. This bounded, ephemeral
+// counter also rejects fast bursts within an instance while the edge settles.
+function createBurstLimiter(now) {
+  const counts = new Map();
+  let window = -1;
+  return (ip) => {
+    const currentWindow = Math.floor(now() / (config.rateLimit.windowSize * 1000));
+    if (currentWindow !== window) {
+      counts.clear();
+      window = currentWindow;
+    }
+    const count = counts.get(ip) ?? 0;
+    if (count >= config.rateLimit.windowLimit) return false;
+    if (count === 0 && counts.size >= RATELIMIT_MAX_CLIENTS) {
+      counts.delete(counts.keys().next().value);
+    }
+    counts.set(ip, count + 1);
+    return true;
+  };
+}
+
 export function createQuoteHandler({
   openStore = () => getStore({
     name: 'quote-requests',
@@ -116,7 +138,9 @@ export function createQuoteHandler({
   fetchEmail = fetch,
   env = process.env,
   log = console,
+  now = Date.now,
 } = {}) {
+  const allowRequest = createBurstLimiter(now);
   return async (request, context) => {
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname === LEGACY_PATH) {
@@ -128,6 +152,9 @@ export function createQuoteHandler({
       });
     }
     if (request.method !== 'POST') return fail('Method not allowed.', 405, { Allow: 'POST' });
+    if (context?.ip && !allowRequest(context.ip)) {
+      return fail('Too many requests. Wait a minute and try again.', 429, { 'Retry-After': '60' });
+    }
 
     if (context?.deploy?.context !== 'production' || context.deploy.published === false ||
       requestUrl.origin !== canonicalOrigin) return fail(UNAVAILABLE, 503);
