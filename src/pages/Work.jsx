@@ -26,7 +26,7 @@ function WorkPage() {
         description="Websites built by Websence in Tacoma for local businesses, including a sauna studio, a restaurant, a guide service, a freight carrier, and a solar company."
         path="/work"
       />
-      <main className={`${page.page} ${page.light}`}>
+      <main id="main-content" tabIndex={-1} className={`${page.page} ${page.light}`}>
         <div className={page.container}>
           <span className={page.kicker}>Our Work</span>
           <h1 className={page.headline}>Websites we have built</h1>
@@ -62,6 +62,9 @@ function WorkPage() {
                       src={getProjectMedia(project)}
                       alt={project.name}
                       className={styles.image}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : undefined}
+                      sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1200px) 48vw, 560px"
                     />
                   </div>
                   <div className={styles.cardBody}>

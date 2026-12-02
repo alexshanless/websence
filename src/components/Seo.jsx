@@ -1,5 +1,6 @@
 import { site } from '../config/site';
 
+const isPreview = Boolean(import.meta.env.BUILD_DEPLOY_CONTEXT && import.meta.env.BUILD_DEPLOY_CONTEXT !== 'production');
 const OG_IMAGE = `${site.url}/assets/og-default.jpg`;
 
 // Plain <title>, <meta> and <link> elements, rendered in the tree. React 19
@@ -36,7 +37,7 @@ function Seo({
       <meta
         name="robots"
         content={
-          noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+          noindex ? 'noindex, nofollow' : isPreview ? 'noindex, follow' : 'index, follow, max-image-preview:large'
         }
       />
 

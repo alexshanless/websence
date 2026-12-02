@@ -1,4 +1,4 @@
-import { serviceAreaSentence, site } from '../config/site';
+import { serviceAreaSentence, site } from '../config/site.js';
 
 // Questions phrased the way someone actually types them into a search box or
 // asks an assistant, each answered in one self-contained paragraph. An answer

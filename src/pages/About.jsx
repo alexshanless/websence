@@ -42,7 +42,7 @@ function AboutPage() {
         description={`Websence is a Tacoma website studio that builds, hosts, and looks after websites for local businesses. Sites built for ${site.clientCount} businesses.`}
         path="/about"
       />
-      <main className={`${page.page} ${page.light}`}>
+      <main id="main-content" tabIndex={-1} className={`${page.page} ${page.light}`}>
         <div className={page.container}>
           <span className={page.kicker}>About</span>
           <h1 className={page.headline}>A website partner in Tacoma</h1>

@@ -1,31 +1,18 @@
 import { useEffect } from 'react';
-import { site } from '../config/site';
+import { analyticsConfig, startAnalytics } from '../lib/analytics';
 
-function Analytics() {
-  const id = site.gaMeasurementId;
+const config = analyticsConfig({
+  production: import.meta.env.PROD,
+  deployContext: import.meta.env.BUILD_DEPLOY_CONTEXT,
+  enabled: import.meta.env.VITE_ENABLE_ANALYTICS,
+  measurementId: import.meta.env.VITE_GA4_MEASUREMENT_ID,
+});
 
+// Layout supplies no consent until an approved consent flow is implemented.
+export default function Analytics({ consentGranted = false }) {
   useEffect(() => {
-    if (!id || document.getElementById('ga4-src')) {
-      return undefined;
-    }
-
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', id);
-
-    const script = document.createElement('script');
-    script.id = 'ga4-src';
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-    document.head.appendChild(script);
-
-    return undefined;
-  }, [id]);
+    startAnalytics(config, consentGranted);
+  }, [consentGranted]);
 
   return null;
 }
-
-export default Analytics;

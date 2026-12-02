@@ -1,8 +1,4 @@
-// Defaults to the Netlify function in this repo. Set
-// VITE_CONTACT_FORM_ENDPOINT only to point somewhere else.
-const contactFormEndpoint =
-  import.meta.env.VITE_CONTACT_FORM_ENDPOINT || '/.netlify/functions/quote';
-const gaMeasurementId = import.meta.env.VITE_GA4_MEASUREMENT_ID ?? '';
+import { canonicalOrigin, needOptions } from './consultation.js';
 
 export const site = {
   name: 'WEBSENCE',
@@ -10,7 +6,7 @@ export const site = {
   // not carry "LLC", so neither does the NAP block or the schema name.
   legalName: 'Websence',
   tagline: 'Run your business. We will take care of your website.',
-  url: 'https://websencestudio.com',
+  url: canonicalOrigin,
   email: 'hello@websencestudio.com',
   // The business line. A 564 number, supplied before launch.
   // Fill this one value and every place the number appears follows it: the footer
@@ -40,9 +36,9 @@ export const site = {
       role: 'client support',
       line:
         'Handles content updates and day-to-day requests after launch.',
-      photo: '/assets/team/anna.jpg',
-      photoWidth: 992,
-      photoHeight: 1280,
+      photo: '/assets/team/anna.webp',
+      photoWidth: 640,
+      photoHeight: 826,
     },
     {
       id: 'stan',
@@ -50,9 +46,9 @@ export const site = {
       role: 'developer',
       line:
         'Handles front end development across the builds.',
-      photo: '/assets/team/stan.jpg',
-      photoWidth: 800,
-      photoHeight: 1000,
+      photo: '/assets/team/stan.webp',
+      photoWidth: 640,
+      photoHeight: 800,
     },
   ],
   address: {
@@ -204,17 +200,12 @@ export const site = {
   ctaLabel: 'Request a consultation',
   // What the consultation form asks first. Starts the conversation rather
   // than selecting a product, so "Not sure yet" is a full answer.
-  needOptions: [
-    { id: 'new-site', label: 'A new website' },
-    { id: 'improve', label: 'Improve my current website' },
-    { id: 'ongoing', label: 'Ongoing help with my website' },
-    { id: 'not-sure', label: 'Not sure yet' },
-  ],
+  needOptions,
   // Total businesses built for, as stated by Alex. The work page lists only
   // the ones with something to show, so this is larger than that list.
   clientCount: '40+',
-  contactFormEndpoint: contactFormEndpoint.trim(),
-  gaMeasurementId: gaMeasurementId.trim(),
+  contactFormEndpoint: '/.netlify/functions/quote',
+  privacyUpdated: 'December 1, 2026',
   legalUpdated: 'November 29, 2026',
   // Google Business Profile URL. Footer link and LocalBusiness sameAs.
   // Google's own share link for the profile. It redirects to a Google search

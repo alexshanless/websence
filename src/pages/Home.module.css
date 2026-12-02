@@ -472,3 +472,8 @@
 .stickyRegion {
   position: relative;
 }
+
+.worksEnd {
+  height: 1px;
+  pointer-events: none;
+}

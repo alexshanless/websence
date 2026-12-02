@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { fieldLimits, isConsultationEmail } from '../config/consultation';
 import { contactPerson, site } from '../config/site';
 import { submitConsultationRequest } from '../lib/submitContactForm';
 import styles from './ConsultationForm.module.css';
@@ -22,73 +23,67 @@ function ConsultationForm() {
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
+  const requestId = useRef(null);
+  const submitting = useRef(false);
+
   const handleChange = (event) => {
-    setFormData({
-      ...formData,
-      [event.target.name]: event.target.value,
-    });
+    requestId.current = null;
+    setFormData((previous) => ({ ...previous, [event.target.name]: event.target.value }));
   };
 
-  // No <form> element, per the standing convention, so submission and
-  // validation are both explicit handlers.
-  const handleSubmit = async () => {
-    // Silently succeed for bots: telling them why they failed helps them.
-    if (formData.companyWebsite) {
-      setFormData(initialFormData);
-      setStatus('success');
-      return;
-    }
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (submitting.current) return;
 
-    if (!formData.name.trim() || !formData.email.trim()) {
+    const form = event.currentTarget;
+    const invalid = !formData.name.trim() ? 'name'
+      : !isConsultationEmail(formData.email.trim()) ? 'email'
+      : null;
+    if (invalid) {
       setStatus('error');
-      setErrorMessage('Add your name and email so we can reply.');
+      setErrorMessage(!formData.name.trim() || !formData.email.trim()
+        ? 'Add your name and email so we can reply.'
+        : 'That email does not look right. Check it and try again.');
+      form.elements[invalid].focus();
       return;
     }
 
-    // A <form> would have done this with type="email". Deliberately loose:
-    // enough to catch a typo, not so strict it rejects a valid address.
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())) {
-      setStatus('error');
-      setErrorMessage('That email does not look right. Check it and try again.');
-      return;
-    }
-
+    submitting.current = true;
     setStatus('submitting');
     setErrorMessage('');
 
     try {
-      await submitConsultationRequest(formData);
+      requestId.current ??= crypto.randomUUID();
+      await submitConsultationRequest(formData, requestId.current);
+      requestId.current = null;
       setFormData(initialFormData);
       setStatus('success');
     } catch (error) {
       setStatus('error');
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Unable to send your request right now.'
-      );
+      setErrorMessage(error.message);
+    } finally {
+      submitting.current = false;
     }
-  };
-
-  // Enter submits from any single line field, which a <form> would have done
-  // natively. Textareas keep Enter for line breaks.
-  const handleKeyDown = (event) => {
-    if (event.key !== 'Enter' || event.target.tagName === 'TEXTAREA') {
-      return;
-    }
-    event.preventDefault();
-    handleSubmit();
   };
 
   return (
-    <div className={styles.consult}>
-      <div className={styles.fields} onKeyDown={handleKeyDown}>
+    <form
+      className={styles.consult}
+      method="post"
+      action={site.contactFormEndpoint}
+      noValidate
+      onSubmit={handleSubmit}
+      aria-busy={status === 'submitting'}
+    >
+      <fieldset className={styles.fields} disabled={status === 'submitting'} aria-label="Consultation details">
         <div className={styles.row}>
           <label className={styles.field}>
             <span className={styles.label}>Name</span>
             <input
               type="text"
               name="name"
+              maxLength={fieldLimits.name}
+              required
               value={formData.name}
               onChange={handleChange}
               className={styles.input}
@@ -100,6 +95,7 @@ function ConsultationForm() {
             <input
               type="text"
               name="businessName"
+              maxLength={fieldLimits.businessName}
               value={formData.businessName}
               onChange={handleChange}
               className={styles.input}
@@ -114,6 +110,8 @@ function ConsultationForm() {
             <input
               type="email"
               name="email"
+              maxLength={fieldLimits.email}
+              required
               value={formData.email}
               onChange={handleChange}
               className={styles.input}
@@ -127,6 +125,7 @@ function ConsultationForm() {
             <input
               type="tel"
               name="phone"
+              maxLength={fieldLimits.phone}
               value={formData.phone}
               onChange={handleChange}
               className={styles.input}
@@ -160,6 +159,7 @@ function ConsultationForm() {
           <input
             type="url"
             name="currentWebsite"
+            maxLength={fieldLimits.currentWebsite}
             value={formData.currentWebsite}
             onChange={handleChange}
             className={styles.input}
@@ -176,6 +176,7 @@ function ConsultationForm() {
             id="company-website"
             type="text"
             name="companyWebsite"
+            maxLength={fieldLimits.companyWebsite}
             value={formData.companyWebsite}
             onChange={handleChange}
             tabIndex={-1}
@@ -187,13 +188,14 @@ function ConsultationForm() {
           <span className={styles.label}>Tell us about the business</span>
           <textarea
             name="message"
+            maxLength={fieldLimits.message}
             value={formData.message}
             onChange={handleChange}
             className={`${styles.input} ${styles.textarea}`}
             rows="5"
           />
         </label>
-      </div>
+      </fieldset>
 
       <div className={styles.side}>
         <div className={styles.note}>
@@ -206,9 +208,8 @@ function ConsultationForm() {
         </div>
 
         <button
-          type="button"
+          type="submit"
           className={styles.submit}
-          onClick={handleSubmit}
           disabled={status === 'submitting'}
         >
           {status === 'submitting' ? 'Sending...' : site.ctaLabel}
@@ -225,7 +226,7 @@ function ConsultationForm() {
           </p>
         )}
       </div>
-    </div>
+    </form>
   );
 }
 

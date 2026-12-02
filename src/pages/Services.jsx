@@ -18,7 +18,7 @@ function ServicesPage() {
         // the condition for marking it up at all.
         schema={faqSchema()}
       />
-      <main className={styles.services}>
+      <main id="main-content" tabIndex={-1} className={styles.services}>
         <section className={`${page.page} ${page.light} ${styles.intro}`}>
           <div className={page.container}>
             <span className={page.kicker}>Services</span>

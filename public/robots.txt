@@ -1,25 +1,18 @@
-# Everything is indexable except build previews and staging hosts.
+# Public pages allow crawling. Nonproduction deployments use noindex.
 User-agent: *
 Allow: /
 
-# Preview and staging deployments. These paths do not exist in production;
-# the rules are here so a preview host never gets indexed if one is added.
+# Reserved paths on this host. These rules do not control other hostnames.
 Disallow: /preview/
 Disallow: /staging/
 Disallow: /draft/
 
-# The answer engines, named explicitly. The wildcard above already allows
-# them, but naming them means a later blanket block cannot shut them out by
-# accident, and anyone reading this file can see the decision was deliberate.
-#
-# These are one group, not eleven. A crawler obeys only the most specific
-# group that names it and ignores the wildcard entirely, so the preview rules
-# have to be repeated here or they would stop applying to exactly these bots.
-#
-# GPTBot trains, OAI-SearchBot answers in ChatGPT search, ChatGPT-User fetches
-# a page someone asked about, and the Claude, Perplexity and Apple agents
-# split the same three ways. Blocking one removes this site from that
-# surface. Do not add a Disallow below without meaning it.
+# Preserve the current allow policy for known search, user-request, and
+# training agents. Search visibility and training are separate decisions:
+# GPTBot and ClaudeBot training controls are separate from OAI-SearchBot
+# and Claude-SearchBot. Google-Extended and Applebot-Extended govern
+# downstream use separately from Googlebot and Applebot search crawling.
+# Robots rules are voluntary crawler instructions.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
