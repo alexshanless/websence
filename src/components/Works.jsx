@@ -10,7 +10,6 @@ import {
   Navigation,
   Controller,
   Mousewheel,
-  Keyboard,
   Thumbs,
 } from 'swiper/modules';
 
@@ -95,7 +94,14 @@ function Works() {
   return (
     <section
       id="works"
+      aria-label="Featured work"
       className={styles.worksContainer}
+      onKeyDown={(event) => {
+        if (!textSwiper || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+        event.preventDefault();
+        if (event.key === 'ArrowRight') textSwiper.slideNext();
+        else textSwiper.slidePrev();
+      }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -108,7 +114,7 @@ function Works() {
         className={styles.bgSwiper}
       >
         {proofProjects.map((project, index) => (
-          <SwiperSlide key={`bg-${project.id}`} className={styles.bgSlide}>
+          <SwiperSlide key={`bg-${project.id}`} className={styles.bgSlide} aria-hidden={index !== currentIndex}>
             <img
               src={getProjectMedia(project)}
               srcSet={webpSrcSet(getProjectMedia(project)) || undefined}
@@ -126,7 +132,7 @@ function Works() {
       </Swiper>
 
       <Swiper
-        modules={[Controller, Mousewheel, Keyboard, Thumbs, Navigation]}
+        modules={[Controller, Mousewheel, Thumbs, Navigation]}
         onSwiper={setTextSwiper}
         thumbs={{ swiper: bgSwiper && !bgSwiper.destroyed ? bgSwiper : null }}
         slidesPerView="auto"
@@ -136,7 +142,6 @@ function Works() {
         observer={true}
         observeParents={true}
         mousewheel={true}
-        keyboard={true}
         className={styles.textSwiper}
         onTransitionEnd={(swiper) => {
           swiper.update();
@@ -199,19 +204,13 @@ function Works() {
 
       <div className={styles.swiperControls}>
         <div className={styles.slideNumber}>
-          <span className={styles.swiperNumberCurrent}>
-            {numberWithZero(currentIndex + 1)}
-          </span>
-          /
-          <span className={styles.swiperNumberTotal}>
-            {numberWithZero(proofProjects.length)}
-          </span>
+          {numberWithZero(currentIndex + 1)}/{numberWithZero(proofProjects.length)}
         </div>
         <div className={styles.navButtonsContainer}>
-          <button className={`${styles.swiperPrev} ${styles.navButton}`}>
+          <button type="button" aria-label="Prev project" className={`${styles.swiperPrev} ${styles.navButton}`}>
             Prev
           </button>
-          <button className={`${styles.swiperNext} ${styles.navButton}`}>
+          <button type="button" aria-label="Next project" className={`${styles.swiperNext} ${styles.navButton}`}>
             Next
           </button>
         </div>

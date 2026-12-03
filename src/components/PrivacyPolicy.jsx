@@ -5,7 +5,7 @@ import styles from './LegalPage.module.css';
 
 const PrivacyPolicy = () => {
   return (
-    <main className={styles.legalPage}>
+    <main id="main-content" tabIndex={-1} className={styles.legalPage}>
       <Seo
         title="Privacy Policy | Websence"
         description="How Websence collects, uses, and stores the information you send through the contact and consultation forms on this Tacoma website studio site."
@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
           Back to home
         </Link>
         <h1 className={styles.title}>Privacy Policy</h1>
-        <p className={styles.lastUpdated}>Last updated: {site.legalUpdated}</p>
+        <p className={styles.lastUpdated}>Last updated: {site.privacyUpdated}</p>
 
         <section className={styles.section}>
           <h2>1. Introduction</h2>
@@ -40,29 +40,41 @@ const PrivacyPolicy = () => {
             <li>What you write about the business</li>
           </ul>
           <p>
-            The site may also collect basic technical data such as browser type
-            and pages viewed, through analytics if it is turned on.
+            Netlify processes technical information needed to serve the site and
+            limit abusive requests. Websence currently keeps Google Analytics disabled.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2>3. How we use it</h2>
           <p>
-            We use that information to answer inquiries, to look at your
-            current website if you share it, and to improve this site.
+            We use your submission to respond to your inquiry and review your current
+            website if you share it.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2>4. Sharing</h2>
           <p>
-            Form submissions are stored with our hosting provider and sent to
-            our email. We do not sell this information.
+            We use Netlify Blobs to store consultation submissions and Resend to
+            forward them to our business inbox. If either service is temporarily
+            unavailable, the other may still receive your submission. Access is
+            limited to people who handle inquiries and administer those services.
+            We do not sell this information.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2>5. Contact</h2>
+          <h2>5. Retention and deletion</h2>
+          <p>
+            We keep inquiry information while we handle your request and any related
+            business or recordkeeping needs. You can contact us to ask about your
+            information or request deletion.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>6. Contact</h2>
           <p>
             Questions: <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>

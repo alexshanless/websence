@@ -13,6 +13,7 @@ function ProjectImage({
   width = 2000,
   height = 1333,
   loading = 'lazy',
+  fetchPriority,
   // When true the fallback renders as a plain tile with no visible text.
   silentFallback = false,
   // What the image actually occupies, so the browser can choose a width
@@ -46,6 +47,7 @@ function ProjectImage({
       width={width}
       height={height}
       loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
       onError={() => setFailed(true)}
     />

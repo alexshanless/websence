@@ -15,7 +15,7 @@ function NotFoundPage() {
         path="/404"
         noindex
       />
-      <main className={`${page.page} ${page.light}`}>
+      <main id="main-content" tabIndex={-1} className={`${page.page} ${page.light}`}>
         <div className={page.container}>
           <span className={page.kicker}>404</span>
           <h1 className={page.headline}>This page does not exist</h1>

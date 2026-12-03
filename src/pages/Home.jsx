@@ -76,7 +76,7 @@ function HomePage() {
         path="/"
         schema={localBusinessSchema()}
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* Bounds the sticky hero: it releases at the end of this block,
             not at the end of the page. */}
         <div className={styles.stickyRegion}>
@@ -118,7 +118,7 @@ function HomePage() {
           <Works />
           <div
             ref={worksEndRef}
-            style={{ height: '1px', pointerEvents: 'none' }}
+            className={styles.worksEnd}
           ></div>
 
         </div>

@@ -30,6 +30,7 @@ function Layout() {
   return (
     <>
       <Analytics />
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteFrame />
       <Navbar />
       <Outlet />

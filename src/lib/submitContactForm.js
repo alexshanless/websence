@@ -1,45 +1,27 @@
-import { site } from '../config/site';
-import { trackConsultationRequest } from './analytics';
+import { site } from '../config/site.js';
+import { trackConsultationRequest } from './analytics.js';
 
-function buildPayload(formData) {
-  const need = site.needOptions.find((option) => option.id === formData.needId);
+const UNAVAILABLE = 'Unable to send your request right now. Please try again or contact us by email.';
 
-  return {
-    name: formData.name,
-    businessName: formData.businessName,
-    email: formData.email,
-    phone: formData.phone,
-    need: need ? need.label : 'Not given',
-    currentWebsite: formData.currentWebsite,
-    message: formData.message,
-    _subject: `Websence consultation request from ${formData.name}`,
-  };
-}
-
-export async function submitConsultationRequest(formData) {
-  const payload = buildPayload(formData);
-
+export async function submitConsultationRequest(formData, requestId, send = fetch) {
+  const { needId, ...fields } = formData;
+  const need = site.needOptions.find((option) => option.id === needId)?.label ?? '';
+  let response;
   try {
-    const response = await fetch(site.contactFormEndpoint, {
+    response = await send(site.contactFormEndpoint, {
       method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, need, requestId }),
     });
-
-    if (!response.ok) {
-      // The function replies with a readable message; fall back if it did not.
-      const detail = await response.json().catch(() => null);
-      throw new Error(detail?.error || 'Unable to send your request right now.');
-    }
-
-    trackConsultationRequest(payload);
-  } catch (error) {
-    // Surface the real reason rather than silently doing something else.
-    throw error instanceof Error
-      ? error
-      : new Error('Unable to send your request right now.');
+  } catch {
+    throw new Error(UNAVAILABLE);
   }
+
+  if (response.status === 429) throw new Error('Too many requests. Wait a minute and try again.');
+  const reply = await response.json().catch(() => null);
+  if (!response.ok || reply?.received !== true) {
+    const validationError = response.status === 400 && typeof reply?.error === 'string';
+    throw new Error(validationError ? reply.error : UNAVAILABLE);
+  }
+  if (reply.recorded === true) trackConsultationRequest();
 }

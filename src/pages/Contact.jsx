@@ -19,7 +19,7 @@ function ContactPage() {
         description="Start with a conversation. Tell us about your Tacoma business and your website, and we will put together a proposal built around what you actually need."
         path="/contact"
       />
-      <main className={styles.contactPage}>
+      <main id="main-content" tabIndex={-1} className={styles.contactPage}>
         <section className={`${page.page} ${page.light} ${styles.intro}`}>
           <div className={page.container}>
             <span className={page.kicker}>Contact</span>

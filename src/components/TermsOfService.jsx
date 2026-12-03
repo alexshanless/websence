@@ -5,7 +5,7 @@ import styles from './LegalPage.module.css';
 
 const TermsOfService = () => {
   return (
-    <main className={styles.legalPage}>
+    <main id="main-content" tabIndex={-1} className={styles.legalPage}>
       <Seo
         title="Terms of Service | Websence"
         description="The terms for using the Websence website and for working with this Tacoma studio on website design and ongoing website services, including scope and payment."

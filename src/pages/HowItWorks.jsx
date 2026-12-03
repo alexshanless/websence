@@ -66,7 +66,7 @@ function HowItWorksPage() {
         description="How working with Websence works: a consultation, an assessment of your website, a personalized proposal, and a monthly agreement built around what your Tacoma business needs."
         path="/how-it-works"
       />
-      <main className={`${page.page} ${page.light}`}>
+      <main id="main-content" tabIndex={-1} className={`${page.page} ${page.light}`}>
         <div className={page.container}>
           <span className={page.kicker}>How It Works</span>
           <h1 className={page.headline}>How working with us works</h1>

@@ -52,5 +52,10 @@ for (const url of staticRoutes) {
 // not match a real route, so any unmatched path works here.
 await renderRoute('/this-page-does-not-exist', '404.html');
 
+// A host-level directive survives client navigation and covers every path.
+if (process.env.CONTEXT && process.env.CONTEXT !== 'production') {
+  await writeFile(path.join(clientDir, '_headers'), '/*\n  X-Robots-Tag: noindex\n');
+}
+
 // Build-time only. Netlify would otherwise publish it alongside the site.
 await rm(path.join(rootDir, 'dist/server'), { recursive: true, force: true });
