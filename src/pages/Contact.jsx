@@ -15,8 +15,8 @@ function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact Websence | Custom Website Design Tacoma"
-        description="Start with a conversation. Tell us about your Tacoma business and your website, and we will put together a proposal built around what you actually need."
+        title="Request a Website Consultation | Websence Tacoma"
+        description="Talk with Websence about a new website, a redesign, or ongoing website support for your Tacoma-area business. Request a consultation online or call us."
         path="/contact"
       />
       <main id="main-content" tabIndex={-1} className={styles.contactPage}>

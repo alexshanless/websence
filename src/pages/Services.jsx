@@ -3,7 +3,6 @@ import Faq from '../components/Faq';
 import QuoteActions from '../components/QuoteActions';
 import Seo from '../components/Seo';
 import Testimonial from '../components/Testimonial';
-import { faqSchema } from '../lib/schema';
 import page from '../components/Page.module.css';
 import styles from './Services.module.css';
 
@@ -11,12 +10,9 @@ function ServicesPage() {
   return (
     <>
       <Seo
-        title="Website Design and Management for Tacoma Businesses | Websence"
-        description="Website design, hosting, maintenance, local SEO, and ongoing management for Tacoma businesses. A monthly agreement built around what you actually need."
+        title="Website Management & Maintenance in Tacoma | Websence"
+        description="Website maintenance, content updates, hosting, and local SEO for Tacoma small businesses. Get ongoing website support through a monthly agreement tailored to your needs."
         path="/services"
-        // Every question in this schema is rendered below by <Faq />, which is
-        // the condition for marking it up at all.
-        schema={faqSchema()}
       />
       <main id="main-content" tabIndex={-1} className={styles.services}>
         <section className={`${page.page} ${page.light} ${styles.intro}`}>
@@ -43,7 +39,7 @@ function ServicesPage() {
             </h2>
             <ul className={styles.groupGrid}>
               {site.services.map((group) => (
-                <li key={group.id} className={styles.group}>
+                <li key={group.id} id={group.id} className={styles.group}>
                   <h3 className={styles.groupName}>{group.name}</h3>
                   <p className={styles.groupSummary}>{group.summary}</p>
                   <ul className={styles.groupItems}>

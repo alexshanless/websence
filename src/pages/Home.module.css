@@ -49,6 +49,11 @@
   margin: 0;
 }
 
+.introBody a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
 /* Price and timeline as a stated fact, not a caption. */
 
 /* ---------- proof band ---------- */
