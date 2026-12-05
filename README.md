@@ -42,7 +42,7 @@ FAQ, and every page that lists services or steps read from it, so a fact is
 changed in one place and follows everywhere.
 
 - `src/data/projects.js` — portfolio entries, and which appear where
-- `src/lib/schema.js` — LocalBusiness (home page) and FAQPage (`/services`)
+- `src/lib/schema.js` — linked business, website, page, services, and FAQ structured data
 - `src/data/faq.js` — the FAQ questions and answers, and the source of both
   the visible copy and the FAQPage markup
 - `src/routes.js` — the routes the build prerenders

@@ -60,7 +60,7 @@ function WorkPage() {
                   <div className={styles.imageWrapper}>
                     <ProjectImage
                       src={getProjectMedia(project)}
-                      alt={project.name}
+                      alt={`Website preview for ${project.name}`}
                       className={styles.image}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       fetchPriority={index === 0 ? 'high' : undefined}

@@ -2,7 +2,6 @@ import { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { contactPerson, serviceAreaSentence, site } from '../config/site';
 import { proofNames, resultProjects } from '../data/projects';
-import { localBusinessSchema } from '../lib/schema';
 import ClientMarquee from '../components/ClientMarquee';
 import Hero from '../components/Hero';
 import QuoteActions from '../components/QuoteActions';
@@ -71,10 +70,9 @@ function HomePage() {
   return (
     <>
       <Seo
-        title="Web Design Tacoma for Small Businesses | Websence"
+        title="Tacoma Web Design for Small Businesses | Websence"
         description="Run your business. We take care of your website. Website design, hosting, and ongoing management for Tacoma businesses, built around what you actually need."
         path="/"
-        schema={localBusinessSchema()}
       />
       <main id="main-content" tabIndex={-1}>
         {/* Bounds the sticky hero: it releases at the end of this block,
@@ -91,7 +89,10 @@ function HomePage() {
                   <p className={styles.introBody}>
                     New websites, and better versions of the ones you have,
                     looked after month to month. Built in Tacoma by people who
-                    answer the phone.
+                    answer the phone. Explore our{' '}
+                    <Link to="/services#management" reloadDocument>
+                      ongoing website management
+                    </Link>.
                   </p>
                   {/* The hero's button, just above, already carries the
                       proof line. */}

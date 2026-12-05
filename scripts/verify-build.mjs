@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { canonicalOrigin } from '../src/config/consultation.js';
+import { site, telHref } from '../src/config/site.js';
 import { faqItems } from '../src/data/faq.js';
 import { staticRoutes } from '../src/routes.js';
 
@@ -10,6 +11,19 @@ const preview = Boolean(process.env.CONTEXT && process.env.CONTEXT !== 'producti
 const hostConfig = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
 const titles = new Set();
 const descriptions = new Set();
+const entityIds = new Set();
+const references = new Set();
+const businessId = canonicalOrigin + '/#business';
+const websiteId = canonicalOrigin + '/#website';
+
+function collectReferences(value) {
+  if (Array.isArray(value)) {
+    value.forEach(collectReferences);
+  } else if (value && typeof value === 'object') {
+    if (Object.keys(value).length === 1 && value['@id']) references.add(value['@id']);
+    Object.values(value).forEach(collectReferences);
+  }
+}
 
 function single(html, pattern, label) {
   const matches = [...html.matchAll(pattern)];
@@ -32,6 +46,7 @@ for (const route of staticRoutes) {
     preview ? 'noindex, follow' : 'index, follow, max-image-preview:large');
   assert.doesNotMatch(html, /<script[^>]+googletagmanager|window\.dataLayer/);
   assert.match(html, /<main\b[\s\S]*?<h1[\s>][\s\S]*?<\/main>/);
+  assert.equal([...html.matchAll(/<h1[\s>]/g)].length, 1, route + ' H1');
   assert.match(html, /href="\/contact/);
 
   const image = single(html, /<meta property="og:image" content="([^"]+)"/g, route + ' og:image');
@@ -40,18 +55,48 @@ for (const route of staticRoutes) {
   const jpeg = await readFile(new URL(new URL(image).pathname.slice(1), output));
   assert.equal(jpeg.readUInt16BE(0), 0xffd8, 'Social image must be a published JPEG');
 
-  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)]
-    .map((match) => JSON.parse(match[1]));
-  const expected = route === '/' ? ['LocalBusiness'] : route === '/services' ? ['FAQPage'] : [];
-  assert.deepEqual(schemas.map((item) => item['@type']), expected, route);
-  for (const item of schemas) assert.equal(item['@context'], 'https://schema.org');
+  const schema = JSON.parse(single(html, /<script type="application\/ld\+json">([\s\S]+?)<\/script>/g, route + ' schema'));
+  assert.equal(schema['@context'], 'https://schema.org');
+  const graph = schema['@graph'];
+  for (const node of graph) {
+    assert(!entityIds.has(node['@id']), 'Duplicate schema entity');
+    assert.equal(new URL(node['@id']).origin, canonicalOrigin);
+    entityIds.add(node['@id']);
+    collectReferences(node);
+  }
+  const page = graph.find((node) => node['@id'] === canonical + '#webpage');
+  assert.equal(page.url, canonical);
+  assert.equal(page['@type'], route === '/about' ? 'AboutPage' : route === '/contact' ? 'ContactPage' : 'WebPage');
+  assert.equal(page.isPartOf['@id'], websiteId);
   if (route === '/') {
-    const [business] = schemas;
+    const business = graph.find((node) => node['@type'] === 'LocalBusiness');
+    const website = graph.find((node) => node['@type'] === 'WebSite');
+    assert.equal(business['@id'], businessId);
+    assert.equal(website['@id'], websiteId);
     assert.equal(business.url, canonical);
-    assert(business.name && business.telephone && business.address.addressLocality);
+    assert.equal(website.url, canonical);
+    assert.equal(website.publisher['@id'], businessId);
+    assert.equal(page.mainEntity['@id'], businessId);
+    assert.equal(business.name, site.legalName);
+    assert.equal(business.telephone, telHref(site.phone).slice(4));
+    assert.deepEqual(business.areaServed, site.serviceArea);
+    assert(!('streetAddress' in business.address) && !('postalCode' in business.address));
+    assert(html.includes('href="/services#management"'));
   }
   if (route === '/services') {
-    assert.deepEqual(schemas[0].mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]),
+    const faq = graph.find((node) => node['@type'] === 'FAQPage');
+    const services = graph.filter((node) => node['@type'] === 'Service');
+    assert.deepEqual(services.map((node) => node.name), site.services.map((group) => group.name));
+    for (const [index, group] of site.services.entries()) {
+      const service = services[index];
+      assert.equal(service.url, canonical + '#' + group.id);
+      assert.equal(service.description, group.summary);
+      assert.equal(service.provider['@id'], businessId);
+      assert(html.includes('id="' + group.id + '"'), 'Missing service anchor');
+    }
+    assert.equal(page.hasPart['@id'], faq['@id']);
+    assert(html.includes('id="faq-heading"'));
+    assert.deepEqual(faq.mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]),
       faqItems.map(({ question, answer }) => [question, answer]));
   }
   if (route !== '/') {
@@ -60,9 +105,12 @@ for (const route of staticRoutes) {
   }
 }
 
+for (const id of references) assert(entityIds.has(id), 'Undefined schema reference ' + id);
+
 const missing = await read('404.html');
 assert.match(missing, /<main\b[\s\S]*?<h1[\s>]/);
 assert.match(missing, /name="robots" content="noindex/);
+assert.doesNotMatch(missing, /rel="canonical"|application\/ld\+json/);
 assert(!hostConfig.includes('to = "/index.html"'), 'Do not rewrite missing URLs to the homepage');
 
 const sitemap = [...(await read('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);

@@ -1,33 +1,21 @@
-import { site } from '../config/site';
+import { site, telHref } from '../config/site';
 import { faqItems } from '../data/faq';
 
-// LocalBusiness, home page only.
-//
-// Deliberately NOT here, and not to be re-added without a decision from Alex:
-//   aggregateRating / review  — there are no reviews yet
-//   priceRange                — no figures anywhere on the site; every price
-//                               comes in a proposal
-//   openingHours              — not set
-//   Person                    — the team is named in copy only, never marked up
-//   Service / Offer / BreadcrumbList / WebPage / WebSite
-//
-// `name` and `telephone` must match the Google Business Profile listing
-// exactly. The phone renders only once site.phone is filled, so a placeholder
-// can never reach the markup.
-export function localBusinessSchema() {
-  const schema = {
-    '@context': 'https://schema.org',
+const homepage = `${site.url}/`;
+const business = { '@id': `${homepage}#business` };
+const website = { '@id': `${homepage}#website` };
+
+function businessSchema() {
+  const profiles = [site.googleBusinessProfile, ...site.socialProfiles].filter(Boolean);
+  return {
+    ...business,
     '@type': 'LocalBusiness',
     name: site.legalName,
-    url: `${site.url}/`,
+    url: homepage,
     description: site.tagline,
-    areaServed: site.serviceArea.map((name) => ({
-      '@type': 'AdministrativeArea',
-      name,
-    })),
-    // Not in the spec's field list, but not on its exclusion list either, and
-    // it is the same locality/region shown in the footer NAP block. Included
-    // so the schema and the visible NAP agree. Remove if unwanted.
+    ...(site.phone ? { telephone: telHref(site.phone).slice(4) } : {}),
+    ...(profiles.length ? { sameAs: profiles } : {}),
+    areaServed: site.serviceArea,
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.address.locality,
@@ -35,51 +23,65 @@ export function localBusinessSchema() {
       addressCountry: site.address.country,
     },
   };
-
-  if (site.phone) {
-    schema.telephone = site.phone;
-  }
-
-  // Google Business Profile first, then any social profiles that exist. An
-  // empty list is left off entirely rather than marked up as nothing.
-  const sameAs = [site.googleBusinessProfile, ...site.socialProfiles].filter(
-    Boolean
-  );
-  if (sameAs.length) {
-    schema.sameAs = sameAs;
-  }
-
-  if (site.address.street) {
-    schema.address.streetAddress = site.address.street;
-  }
-  if (site.address.postalCode) {
-    schema.address.postalCode = site.address.postalCode;
-  }
-
-  return schema;
 }
 
-// FAQPage, for the questions rendered by src/components/Faq.jsx. Google no
-// longer shows FAQ rich results for a site like this one, so this is not
-// there for the snippet: it is there because an answer engine parsing the
-// page gets the question and its answer already paired.
-//
-// The answers come from the same source as the visible copy. Marking up an
-// answer the visitor cannot see on the page is a guidelines violation, so
-// this must never be called with items the page does not render.
-export function faqSchema(items = faqItems) {
+function servicesSchema(url) {
+  return site.services.map(({ id, name, summary }) => ({
+    '@id': `${url}#${id}`,
+    '@type': 'Service',
+    url: `${url}#${id}`,
+    name,
+    description: summary,
+    provider: business,
+    areaServed: site.serviceArea,
+  }));
+}
+
+// The question and answer text comes from the same source as the visible FAQ.
+function faqSchema(url) {
   return {
-    '@context': 'https://schema.org',
+    '@id': `${url}#faq-heading`,
     '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
+    isPartOf: { '@id': `${url}#webpage` },
+    mainEntity: faqItems.map(({ question, answer }) => ({
       '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   };
 }
 
-export default localBusinessSchema;
+const pageTypes = { '/about': 'AboutPage', '/contact': 'ContactPage' };
+
+export function pageSchema({ path, url, title, description }) {
+  const page = {
+    '@type': pageTypes[path] ?? 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: website,
+  };
+  const graph = [page];
+
+  if (path === '/') {
+    page.mainEntity = business;
+    graph.push({
+      ...website,
+      '@type': 'WebSite',
+      url: homepage,
+      name: site.legalName,
+      publisher: business,
+    }, businessSchema());
+  } else if (path === '/services') {
+    const services = servicesSchema(url);
+    const faq = faqSchema(url);
+    page.about = services.map((service) => ({ '@id': service['@id'] }));
+    page.hasPart = { '@id': faq['@id'] };
+    graph.push(...services, faq);
+  } else if (path === '/about' || path === '/contact') {
+    page.about = business;
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}

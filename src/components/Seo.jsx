@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { pageSchema } from '../lib/schema';
 
 const isPreview = Boolean(import.meta.env.BUILD_DEPLOY_CONTEXT && import.meta.env.BUILD_DEPLOY_CONTEXT !== 'production');
 const OG_IMAGE = `${site.url}/assets/og-default.jpg`;
@@ -21,14 +22,14 @@ function Seo({
   title,
   description,
   path = '/',
-  schema,
   // Set on pages that must not be indexed, e.g. the 404.
   noindex = false,
   image = OG_IMAGE,
 }) {
   // Trailing slash on the home URL only, matching sitemap.xml exactly so the
   // canonical and the sitemap never disagree about the same page.
-  const url = path === '/' ? `${site.url}/` : `${site.url}${path}`;
+  const url = site.url + path;
+  const schema = noindex ? null : pageSchema({ path, url, title, description });
 
   return (
     <>
@@ -43,7 +44,7 @@ function Seo({
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
+      {!noindex && <meta property="og:url" content={url} />}
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={site.name} />
       <meta property="og:locale" content="en_US" />
@@ -57,7 +58,7 @@ function Seo({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
 
-      <link rel="canonical" href={url} />
+      {!noindex && <link rel="canonical" href={url} />}
 
       {/* Search Console site verification, when the HTML tag method is used. */}
       {site.searchConsoleToken ? (
@@ -69,7 +70,7 @@ function Seo({
           type="application/ld+json"
           // Children would be escaped; the schema is generated from
           // src/config/site.js, never from anything a visitor can type.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }}
         />
       ) : null}
     </>
